@@ -3,23 +3,21 @@ import { MotionConfig } from 'motion/react';
 import { ArrowRight, ArrowUpRight, Download } from 'lucide-react';
 import {
   CUQUI_ICON_URL,
-  CUQUI_THEMES,
   getThemeMeta,
   type CuquiThemeId,
 } from './data/cuquiData';
 import { useLatestRelease } from './hooks/useLatestRelease';
-import { HeroCursorShader } from './components/HeroCursorShader';
 import { Scroll3DAssembly } from './components/Scroll3DAssembly';
 import { CuquiBangBreakout, CuquiSettingsAppearance } from './components/RealCuquiParts';
 import { PrivacyLockSection } from './components/PrivacyLockSection';
 import { OdometerCounter } from './components/OdometerCounter';
 import { DownloadSection } from './components/DownloadSection';
-import { BlueprintWordmark } from './components/BlueprintWordmark';
+import { CuquiAtlasFooter } from './components/CuquiAtlasFooter';
 
 const CAPABILITIES = [
   {
-    title: 'Gecko + Rust Core',
-    body: 'Built directly on Firefox’s Gecko engine paired with Cuqui’s native Rust workspace, preserving full compatibility with Firefox extensions and themes on about:addons.',
+    title: 'Gecko Engine & Extensions',
+    body: 'Built directly on Firefox’s Gecko engine, preserving full compatibility with Firefox extensions and themes on about:addons.',
   },
   {
     title: 'Spaces',
@@ -61,19 +59,21 @@ const QUICK_BANG_SAMPLES = [
 ];
 
 export function App() {
-  const [themeId, setThemeId] = useState<CuquiThemeId>('morning-cuqui');
+  // User's persistent chosen theme (restored smoothly after scrolling past the 3D showcase)
+  const [userThemeId, setUserThemeId] = useState<CuquiThemeId>('morning-cuqui');
+  // Temporary scroll-driven theme preview while scrolling through Spaces & Themes in #showcase
+  const [previewThemeId, setPreviewThemeId] = useState<CuquiThemeId | null>(null);
   const [bangPlayground, setBangPlayground] = useState('!pin doggy pics');
   const release = useLatestRelease();
 
-  const themeMeta = getThemeMeta(themeId);
+  const displayedThemeId = previewThemeId ?? userThemeId;
+  const themeMeta = getThemeMeta(displayedThemeId);
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', themeId);
+    document.documentElement.setAttribute('data-theme', displayedThemeId);
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', themeMeta.swatches[0]);
-  }, [themeId, themeMeta]);
-
-  const headerSwatches = CUQUI_THEMES.slice(0, 6);
+  }, [displayedThemeId, themeMeta]);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -93,23 +93,6 @@ export function App() {
           </nav>
 
           <div className="header-actions">
-            <div className="header-swatches" role="group" aria-label="Switch website and browser theme">
-              {headerSwatches.map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  className="header-swatch"
-                  title={`Switch theme to ${t.name}`}
-                  aria-label={`Switch theme to ${t.name}`}
-                  data-active={themeId === t.id}
-                  style={{
-                    background: `linear-gradient(135deg, ${t.swatches[0]} 50%, ${t.accent} 50%)`,
-                  }}
-                  onClick={() => setThemeId(t.id)}
-                />
-              ))}
-            </div>
-
             <a
               href={release.repoUrl}
               target="_blank"
@@ -126,9 +109,8 @@ export function App() {
       </header>
 
       <main id="top">
-        {/* HERO WITH SUBTLE CURSOR-REACTIVE WEBGL SHADER */}
+        {/* CLEAN EDITORIAL HERO (Zero shader clutter, zero theme pills, zero meta clutter) */}
         <section className="hero">
-          <HeroCursorShader colors={themeMeta.meshColors} isDark={themeMeta.mode === 'Dark'} />
           <div className="container">
             <h1 className="hero-title">
               A <em>quieter</em> place
@@ -136,7 +118,7 @@ export function App() {
               for your tabs.
             </h1>
             <p className="hero-lead">
-              An open-source desktop browser built on Firefox’s Gecko engine and Rust. Separate tabs into Spaces,
+              An open-source desktop browser built on Firefox&apos;s Gecko engine. Separate tabs into Spaces,
               search with 10,731 Helium bangs, place New Tab widgets freely, and theme every surface.
             </p>
 
@@ -146,43 +128,19 @@ export function App() {
                 Download for Windows
               </a>
               <a href="#showcase" className="btn btn-secondary btn-lg">
-                Watch UI assemble
+                Explore
                 <ArrowRight size={16} />
               </a>
-            </div>
-
-            <div className="hero-meta">
-              <span>{release.version}</span>
-              <span>·</span>
-              <span>Gecko {release.geckoVersion}</span>
-              <span>·</span>
-              <span>Firefox extensions compatible</span>
-            </div>
-
-            <div className="theme-bar-wrap" role="group" aria-label="Try Cuqui themes across this website">
-              {CUQUI_THEMES.slice(0, 8).map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  className="theme-pill"
-                  data-active={themeId === t.id}
-                  onClick={() => setThemeId(t.id)}
-                >
-                  <span
-                    className="theme-pill-dot"
-                    style={{
-                      background: `linear-gradient(135deg, ${t.swatches[0]} 50%, ${t.accent} 50%)`,
-                    }}
-                  />
-                  {t.shortName}
-                </button>
-              ))}
             </div>
           </div>
         </section>
 
-        {/* DEAD-CENTER CONTINUOUS 3D SCROLL ASSEMBLY OF THE ACTUAL CUQUI BROWSER */}
-        <Scroll3DAssembly themeId={themeId} onSelectTheme={setThemeId} />
+        {/* DEAD-CENTER 3D SCROLL ASSEMBLY + SMOOTH ALL-THEME TRANSITION */}
+        <Scroll3DAssembly
+          activeThemeId={displayedThemeId}
+          onSelectTheme={setUserThemeId}
+          onPreviewTheme={setPreviewThemeId}
+        />
 
         {/* LIVE HELIUM BANGS PLAYGROUND */}
         <section id="bangs" className="band" aria-labelledby="bangs-heading">
@@ -192,8 +150,8 @@ export function App() {
                 Bangs from <em>Helium</em>, built right in.
               </h2>
               <p>
-                Type any shortcut from Helium’s 10,731 HTTPS bang catalog right in Cuqui’s address bar or start page.
-                Press Tab to complete suggestions, resolved locally with zero proxy latency.
+                Type any shortcut from Helium&apos;s 10,731 HTTPS bang catalog right in Cuqui&apos;s address bar or
+                start page. Press Tab to complete suggestions, resolved locally with zero proxy latency.
               </p>
             </div>
 
@@ -225,8 +183,8 @@ export function App() {
                 One theme, <em>every</em> surface.
               </h2>
               <p>
-                Click any theme inside Cuqui’s actual Appearance settings below. Every palette updates both the browser
-                and this entire website simultaneously.
+                Click any theme inside Cuqui&apos;s actual Appearance settings below. Every palette updates both the
+                browser and this entire website simultaneously.
               </p>
             </div>
 
@@ -234,13 +192,17 @@ export function App() {
               className="cuqui-window-shell"
               style={{ maxWidth: 1020, height: 500, marginInline: 'auto' }}
             >
-              <CuquiSettingsAppearance themeId={themeId} onSelectTheme={setThemeId} />
+              <CuquiSettingsAppearance themeId={userThemeId} onSelectTheme={setUserThemeId} />
             </div>
           </div>
         </section>
 
-        {/* APPLE-STYLE LOCK SCROLL ANIMATION FOR OPEN SOURCE, PRIVACY & SECURITY */}
-        <PrivacyLockSection release={release} />
+        {/* FULL-SCREEN APPLE-STYLE PRIVACY LOCK + WEBGL MATRIX SHADER */}
+        <PrivacyLockSection
+          release={release}
+          bgHex={themeMeta.swatches[0]}
+          inkHex={themeMeta.previewInk}
+        />
 
         {/* PROOF METRICS */}
         <section className="band" aria-label="Cuqui browser specifications">
@@ -287,8 +249,8 @@ export function App() {
                   Everything built <em>natively</em>.
                 </h2>
                 <p>
-                  No extension hacks or cloud accounts. Every feature ships directly inside Cuqui’s Gecko overlay and
-                  native Rust core.
+                  No extension hacks or cloud accounts. Every feature ships directly inside Cuqui&apos;s Gecko overlay
+                  and native browser interface.
                 </p>
               </div>
 
@@ -308,106 +270,7 @@ export function App() {
         <DownloadSection release={release} />
       </main>
 
-      <footer className="site-footer">
-        <div className="container">
-          <div className="footer-top">
-            <div>
-              <div className="footer-brand">
-                <img src={CUQUI_ICON_URL} alt="" />
-                <span>Cuqui Browser</span>
-              </div>
-              <p className="footer-tagline">
-                A quieter place for your tabs. Open-source desktop browser built on Firefox’s Gecko engine and Rust.
-              </p>
-              <a href={release.installerUrl} className="btn footer-cta">
-                <Download size={15} />
-                Download {release.version}
-              </a>
-            </div>
-
-            <div className="footer-col">
-              <h4>Browser</h4>
-              <ul>
-                <li>
-                  <a href="#showcase">3D Interface Tour</a>
-                </li>
-                <li>
-                  <a href="#bangs">Helium Bangs</a>
-                </li>
-                <li>
-                  <a href="#themes">Themes &amp; Shaders</a>
-                </li>
-                <li>
-                  <a href="#privacy">Privacy &amp; Open Source</a>
-                </li>
-              </ul>
-            </div>
-
-            <div className="footer-col">
-              <h4>Releases</h4>
-              <ul>
-                <li>
-                  <a href={release.releasesUrl} target="_blank" rel="noreferrer">
-                    Latest Release ({release.version})
-                  </a>
-                </li>
-                <li>
-                  <a href={release.workflowsUrl} target="_blank" rel="noreferrer">
-                    Desktop CI Builds
-                  </a>
-                </li>
-                <li>
-                  <a href={release.sha256Url} target="_blank" rel="noreferrer">
-                    SHA-256 Checksums
-                  </a>
-                </li>
-                <li>
-                  <a href="#download">Build from Source</a>
-                </li>
-              </ul>
-            </div>
-
-            <div className="footer-col">
-              <h4>Open Source</h4>
-              <ul>
-                <li>
-                  <a href={release.repoUrl} target="_blank" rel="noreferrer">
-                    GitHub Repository
-                  </a>
-                </li>
-                <li>
-                  <a href={release.issuesUrl} target="_blank" rel="noreferrer">
-                    Report a Bug
-                  </a>
-                </li>
-                <li>
-                  <a href="https://helium.computer/bangs" target="_blank" rel="noreferrer">
-                    Helium Bang Catalog
-                  </a>
-                </li>
-                <li>
-                  <a href="https://github.com/dvmnum/torii" target="_blank" rel="noreferrer">
-                    Torii Widget Attribution
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="footer-meta">
-            <span>
-              Built in the open by{' '}
-              <a href={release.repoUrl} target="_blank" rel="noreferrer">
-                TheDerpyMit
-              </a>{' '}
-              · Gecko {release.geckoVersion} · MPL-2.0
-            </span>
-            <span>Helium bangs MIT (Kagi Search / imput) · New Tab widgets adapted from Torii (MIT)</span>
-          </div>
-
-          <BlueprintWordmark geckoVersion={release.geckoVersion} />
-        </div>
-      </footer>
+      <CuquiAtlasFooter release={release} />
     </MotionConfig>
   );
 }

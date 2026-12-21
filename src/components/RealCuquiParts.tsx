@@ -487,7 +487,7 @@ export function CuquiCustomizeInspector({ onClose }: { onClose?: () => void }) {
 export function CuquiQuickSearchCard({ onSelectAction }: { onSelectAction?: (action: string) => void }) {
   const [filter, setFilter] = useState('');
   const rows = [
-    { id: 'gh1', label: 'Build Cuqui Browser (Gecko + Rust)', hint: 'Other window', kind: 'gh' },
+    { id: 'gh1', label: 'Build Cuqui Browser', hint: 'Other window', kind: 'gh' },
     { id: 'gh2', label: 'Release Cuqui Browser (Windows) · TheDerpyMit/cuqui', hint: 'Other window', kind: 'gh' },
     { id: 'act1', label: 'History', hint: 'Action', kind: 'action' },
     { id: 'act2', label: 'Clear recent history...', hint: 'Action', kind: 'action' },

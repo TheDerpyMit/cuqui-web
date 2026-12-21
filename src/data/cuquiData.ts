@@ -232,7 +232,7 @@ export const SPACE_TABS: SpaceTabSet[] = [
     name: 'Studio',
     tabs: [
       { id: 's1', title: 'Cuqui Settings', url: 'cuqui://theme' },
-      { id: 's2', title: 'Build Cuqui Browser (Gecko + Rust)', url: 'github.com/TheDerpyMit/cuqui' },
+      { id: 's2', title: 'Build Cuqui Browser', url: 'github.com/TheDerpyMit/cuqui' },
       { id: 's3', title: 'MDN: CSS backdrop-filter', url: 'developer.mozilla.org' },
     ],
   },
