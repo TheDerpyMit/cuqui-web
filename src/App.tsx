@@ -88,6 +88,10 @@ export function App() {
     const loader = document.getElementById('cuqui-loader');
     if (!loader) return;
 
+    if (!window.location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+    }
+
     let cancelled = false;
     let removeTimer: number | undefined;
     const minDelay = new Promise<void>((resolve) => window.setTimeout(resolve, 260));
@@ -104,6 +108,9 @@ export function App() {
       if (cancelled) return;
       requestAnimationFrame(() => {
         if (cancelled) return;
+        if (!window.location.hash) {
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+        }
         loader.classList.add('is-done');
         removeTimer = window.setTimeout(() => {
           loader.remove();

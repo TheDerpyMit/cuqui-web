@@ -54,6 +54,16 @@
         }
       }
     </style>
+    <script>
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+      var navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      if (window.location.hash && (!navEntry || navEntry.type === 'reload')) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      window.scrollTo(0, 0);
+    </script>
   </head>
   <body>
     <div id="cuqui-loader" aria-hidden="true">
