@@ -432,21 +432,23 @@ img {
 
 .privacy-track {
   position: relative;
-  height: 220vh;
+  height: 290vh;
   border-top: 1px solid var(--border);
-  scroll-margin-top: 72px;
+  scroll-margin-top: 0;
 }
 
 .privacy-sticky {
   position: sticky;
-  top: 66px;
-  height: calc(100vh - 66px);
-  min-height: 560px;
+  top: 0;
+  z-index: 70;
+  height: 100vh;
+  min-height: 600px;
+  background: var(--bg);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 20px 0;
+  padding: 24px 0;
 }
 
 .privacy-inner {
@@ -458,11 +460,11 @@ img {
 
 .privacy-lock-stage {
   position: relative;
-  width: 108px;
-  height: 128px;
+  width: 96px;
+  height: 114px;
   display: grid;
   place-items: center;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   color: var(--ink);
 }
 
@@ -473,14 +475,12 @@ img {
   filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.08));
 }
 
-.privacy-pulse-ring {
-  position: absolute;
-  width: 118px;
-  height: 118px;
-  top: 24px;
-  border-radius: 999px;
-  border: 2px solid var(--accent);
-  pointer-events: none;
+.privacy-cipher-badge {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
 }
 
 .privacy-copy {
