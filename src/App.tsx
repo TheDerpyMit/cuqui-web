@@ -13,6 +13,7 @@ import { PrivacyLockSection } from './components/PrivacyLockSection';
 import { OdometerCounter } from './components/OdometerCounter';
 import { DownloadSection } from './components/DownloadSection';
 import { CuquiAtlasFooter } from './components/CuquiAtlasFooter';
+import { SmartScreenModal, type DownloadKind } from './components/SmartScreenModal';
 
 const CAPABILITIES = [
   {
@@ -64,7 +65,15 @@ export function App() {
   // Temporary scroll-driven theme preview while scrolling through Spaces & Themes in #showcase
   const [previewThemeId, setPreviewThemeId] = useState<CuquiThemeId | null>(null);
   const [bangPlayground, setBangPlayground] = useState('!pin doggy pics');
+  const [downloadModal, setDownloadModal] = useState<{ open: boolean; kind: DownloadKind }>({
+    open: false,
+    kind: 'installer',
+  });
   const release = useLatestRelease();
+
+  const openDownloadGuide = (kind: DownloadKind) => {
+    setDownloadModal({ open: true, kind });
+  };
 
   const displayedThemeId = previewThemeId ?? userThemeId;
   const themeMeta = getThemeMeta(displayedThemeId);
@@ -123,7 +132,14 @@ export function App() {
             </p>
 
             <div className="hero-actions">
-              <a id="hero-download-cta" href={release.installerUrl} className="btn btn-primary btn-lg">
+              <a
+                id="hero-download-cta"
+                href={release.installerUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary btn-lg"
+                onClick={() => openDownloadGuide('installer')}
+              >
                 <Download size={16} />
                 Download for Windows
               </a>
@@ -267,10 +283,17 @@ export function App() {
         </section>
 
         {/* DOWNLOAD & BUILD FROM SOURCE */}
-        <DownloadSection release={release} />
+        <DownloadSection release={release} onDownload={openDownloadGuide} />
       </main>
 
-      <CuquiAtlasFooter release={release} />
+      <CuquiAtlasFooter release={release} onDownload={openDownloadGuide} />
+
+      <SmartScreenModal
+        open={downloadModal.open}
+        kind={downloadModal.kind}
+        release={release}
+        onClose={() => setDownloadModal((prev) => ({ ...prev, open: false }))}
+      />
     </MotionConfig>
   );
 }

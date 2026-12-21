@@ -31,7 +31,13 @@ const CLI_SNIPPETS = {
 
 type CliKey = keyof typeof CLI_SNIPPETS;
 
-export function DownloadSection({ release }: { release: LiveRelease }) {
+export function DownloadSection({
+  release,
+  onDownload,
+}: {
+  release: LiveRelease;
+  onDownload: (kind: 'installer' | 'portable') => void;
+}) {
   const [tab, setTab] = useState<CliKey>('unix');
   const [copied, setCopied] = useState(false);
 
@@ -78,8 +84,10 @@ export function DownloadSection({ release }: { release: LiveRelease }) {
                 <a
                   id="download-win-installer"
                   href={release.installerUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="btn btn-primary"
-                  rel="noreferrer"
+                  onClick={() => onDownload('installer')}
                 >
                   <Download size={15} />
                   Download .exe
@@ -108,8 +116,10 @@ export function DownloadSection({ release }: { release: LiveRelease }) {
                 <a
                   id="download-win-portable"
                   href={release.portableUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="btn btn-secondary"
-                  rel="noreferrer"
+                  onClick={() => onDownload('portable')}
                 >
                   <Download size={15} />
                   Portable .zip

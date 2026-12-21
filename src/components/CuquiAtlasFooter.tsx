@@ -3,7 +3,13 @@ import { Download } from 'lucide-react';
 import { CUQUI_ICON_URL } from '../data/cuquiData';
 import type { LiveRelease } from '../hooks/useLatestRelease';
 
-export function CuquiAtlasFooter({ release }: { release: LiveRelease }) {
+export function CuquiAtlasFooter({
+  release,
+  onDownload,
+}: {
+  release: LiveRelease;
+  onDownload?: (kind: 'installer' | 'portable') => void;
+}) {
   const [tilt, setTilt] = useState(0);
 
   const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
@@ -24,7 +30,13 @@ export function CuquiAtlasFooter({ release }: { release: LiveRelease }) {
             <p className="footer-tagline">
               A quieter place for your tabs. Open-source desktop browser built on Firefox&apos;s Gecko engine.
             </p>
-            <a href={release.installerUrl} className="btn footer-cta">
+            <a
+              href={release.installerUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn footer-cta"
+              onClick={() => onDownload?.('installer')}
+            >
               <Download size={15} />
               Download {release.version}
             </a>
