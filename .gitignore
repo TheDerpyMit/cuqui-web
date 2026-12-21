@@ -1,0 +1,11 @@
+# Dependencies & Build
+node_modules/
+dist/
+dist-ssr/
+
+# Local & Editor
+*.local
+.DS_Store
+.vscode/
+.idea/
+*.log

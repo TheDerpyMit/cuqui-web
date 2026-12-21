@@ -1,0 +1,1095 @@
+/* ==========================================================================
+   PIXEL-FAITHFUL ACTUAL CUQUI BROWSER UI STYLES
+   Modeled directly from real Windows/Gecko screenshots (image_2 through image_6):
+   - Real top tab strip (Cuqui mascot left, rounded active tab pill + close + new tab,
+     quick search & native Windows controls right — zero fake macOS dots)
+   - Real top nav bar (sidebar toggle, back/forward/reload, wide pill URL bar with G v
+     and Helium Bang badge, segmented 1 | 2 | 3 Spaces capsule, puzzle, profile, menu)
+   - Real Start Page (silky shader canvas, left Calendar & Weather, dead-center Cuqui
+     logo + search + shortcut tiles + Emerson quote, bottom-right Customize + gear)
+   - Real Customize Free Placement mode (dashed outlines, drag bars, resize circles,
+     right floating Customize inspector)
+   - Real Ctrl+K Quick Search modal & URL Bar Helium Bang breakout dropdown
+   - Real Cuqui Settings -> Appearance page with Italianno cursive heading
+   ========================================================================== */
+
+.cuqui-window-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--window-shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  color: var(--ink);
+  transition: background-color 300ms var(--ease-out), border-color 300ms var(--ease-out), color 300ms var(--ease-out);
+}
+
+/* ---- 1. ACTUAL TOP CHROME (Tab Strip + Navigation Bar) ---- */
+.cq-chrome {
+  position: relative;
+  z-index: 6;
+  background: var(--surface);
+  flex-shrink: 0;
+  padding: 6px 10px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transform-style: preserve-3d;
+}
+
+.cq-tabstrip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 32px;
+}
+
+.cq-tabstrip-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cq-corner-mascot {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex-shrink: 0;
+  margin-inline: 2px 4px;
+}
+
+.cq-tab-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  min-width: 168px;
+  max-width: 220px;
+  padding: 0 10px;
+  border-radius: 9px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--accent);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.cq-tab-pill img {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.cq-tab-pill-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.cq-tab-inactive {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  max-width: 170px;
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  font-size: 12px;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.cq-tab-inactive:hover {
+  background: var(--inset);
+  color: var(--ink);
+}
+
+.cq-tab-inactive[data-sleeping='true'] {
+  font-style: italic;
+  opacity: 0.65;
+}
+
+.cq-tab-plus {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-2);
+}
+
+.cq-tab-plus:hover {
+  background: var(--inset);
+}
+
+.cq-win-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--ink-2);
+  padding-right: 4px;
+}
+
+.cq-win-glyph {
+  font-size: 13px;
+  line-height: 1;
+  opacity: 0.72;
+  user-select: none;
+}
+
+/* Navigation Bar directly beneath Tab Strip */
+.cq-navbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 34px;
+  padding: 0 2px;
+}
+
+.cq-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink-2);
+  flex-shrink: 0;
+}
+
+.cq-nav-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-2);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.cq-nav-btn:hover {
+  background: var(--inset);
+  color: var(--ink);
+}
+
+.cq-nav-btn[data-dim='true'] {
+  opacity: 0.38;
+}
+
+/* Wide Pill Address Bar (exact image_2.png / image_5.png proportions) */
+.cq-urlbar {
+  flex: 1;
+  max-width: 640px;
+  margin-inline: auto;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--inset);
+  border: 1px solid var(--border);
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.cq-urlbar[data-focused='true'] {
+  background: var(--surface-elevated);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+  color: var(--ink);
+}
+
+.cq-engine-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 999px;
+  background: var(--surface-elevated);
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.cq-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* ACTUAL Segmented 1 | 2 | 3 Spaces Capsule (exact image_2.png & image_6.png) */
+.cq-spaces-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--inset);
+  border: 1px solid var(--border);
+}
+
+.cq-space-num {
+  position: relative;
+  width: 24px;
+  height: 22px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  transition: color 140ms ease;
+}
+
+.cq-space-num:hover {
+  color: var(--ink);
+}
+
+.cq-space-num[data-active='true'] {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---- 2. FLOATING ROUNDED VIEWPORT ---- */
+.cq-viewport-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: 0 8px 8px;
+  display: flex;
+  transform-style: preserve-3d;
+}
+
+.cq-viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background: var(--bg);
+  transform-style: preserve-3d;
+}
+
+.cq-shader-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.cq-shader-bg canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---- 3. ACTUAL START PAGE LAYOUT (image_2.png) ---- */
+.cq-start-grid {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 20px 24px;
+  display: grid;
+  grid-template-columns: 196px 1fr 196px;
+  align-items: center;
+  gap: 16px;
+  transform-style: preserve-3d;
+}
+
+.cq-left-widgets {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-self: start;
+  padding-top: 8px;
+  transform-style: preserve-3d;
+}
+
+/* Widget Frame (transparent in view mode, dashed with ::: handle in Customize mode — exact image_3.png!) */
+.cq-widget-box {
+  position: relative;
+  border-radius: 14px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  transition: border-color 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
+  transform-style: preserve-3d;
+}
+
+.cq-widget-box[data-editing='true'] {
+  border: 1px dashed var(--border-strong);
+  background: color-mix(in srgb, var(--surface) 44%, transparent);
+  padding-top: 30px;
+}
+
+.cq-widget-dragbar {
+  position: absolute;
+  top: 5px;
+  left: 6px;
+  right: 34px;
+  height: 21px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg-mid) 88%, transparent);
+  color: var(--ink);
+  font-size: 10.5px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 8px;
+}
+
+.cq-widget-gear {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  width: 22px;
+  height: 21px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg-mid) 88%, transparent);
+  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cq-widget-resize-btn {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--bg-mid);
+  border: 1px solid var(--accent);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Exact Minimalist Calendar Widget (image_2.png) */
+.cq-cal-title {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+
+.cq-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  text-align: center;
+  font-size: 10.5px;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.cq-cal-day-head {
+  font-size: 9.5px;
+  color: var(--ink-muted);
+  padding-bottom: 2px;
+}
+
+.cq-cal-today {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+/* Exact Open-Meteo Weather Widget (image_2.png) */
+.cq-weather-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.cq-weather-city {
+  font-size: 10.5px;
+  color: var(--ink-2);
+}
+
+.cq-weather-temp {
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.cq-weather-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--ink-2);
+  margin-bottom: 8px;
+}
+
+.cq-weather-days {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+  text-align: center;
+  font-size: 9px;
+  color: var(--ink-2);
+}
+
+.cq-weather-day-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.cq-weather-credit {
+  margin-top: 6px;
+  font-size: 8.5px;
+  color: var(--ink-muted);
+  text-decoration: underline;
+}
+
+/* Center Start Page Composition (exact image_2.png) */
+.cq-center-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 500px;
+  margin-inline: auto;
+  transform-style: preserve-3d;
+}
+
+.cq-logo-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.cq-logo-heading img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+
+.cq-start-search {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--bg-mid) 78%, transparent);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+  color: var(--ink-2);
+}
+
+.cq-start-search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.cq-start-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.cq-start-search input::placeholder {
+  color: var(--ink-2);
+}
+
+.cq-shortcuts-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.cq-shortcut-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 68px;
+  font-size: 11px;
+  color: var(--ink-2);
+}
+
+.cq-shortcut-tile {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  transition: transform 140ms var(--ease-out);
+}
+
+.cq-shortcut-item:hover .cq-shortcut-tile {
+  transform: translateY(-2px);
+}
+
+.cq-emerson-quote {
+  margin: 4px 0 0;
+  text-align: center;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink);
+  max-width: 310px;
+}
+
+/* Bottom-right Customize + Gear Pill (exact image_2.png & image_3.png) */
+.cq-start-tools {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 8;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  border-radius: 11px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.cq-start-tools button {
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cq-start-tools button:hover {
+  background: var(--inset);
+}
+
+/* ---- 4. ACTUAL FLOATING CUSTOMIZE PANEL (image_3.png) ---- */
+.cq-customize-drawer {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  bottom: 52px;
+  width: 248px;
+  z-index: 14;
+  border-radius: 15px;
+  background: var(--bg-mid);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--float-shadow);
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+  font-size: 11.5px;
+  color: var(--ink);
+}
+
+.cq-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.cq-toggle-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cq-switch {
+  width: 34px;
+  height: 19px;
+  border-radius: 99px;
+  background: var(--accent);
+  padding: 2px;
+  display: flex;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+.cq-switch-knob {
+  width: 15px;
+  height: 15px;
+  border-radius: 99px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.cq-drawer-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cq-drawer-input {
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  font-size: 11.5px;
+  color: var(--ink);
+  min-width: 106px;
+}
+
+.cq-drawer-btns {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.cq-drawer-btn {
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.cq-add-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.cq-add-card {
+  border-radius: 9px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+/* ---- 5. ACTUAL QUICK SEARCH MODAL (Ctrl+K — exact image_4.png!) ---- */
+.cq-quicksearch-card {
+  width: min(560px, 92%);
+  border-radius: 18px;
+  padding: 12px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--float-shadow);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cq-qs-input-box {
+  padding: 12px 14px;
+  border-radius: 11px;
+  background: var(--inset);
+  border: 1px solid var(--border);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+}
+
+.cq-qs-input-box input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.cq-qs-input-box input::placeholder {
+  color: var(--ink-muted);
+}
+
+.cq-qs-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  color: var(--ink);
+  text-align: left;
+  width: 100%;
+}
+
+.cq-qs-row[data-selected='true'] {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.cq-qs-row:hover {
+  background: var(--inset);
+}
+
+.cq-qs-hint {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.cq-qs-footer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 12px 2px;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  flex-wrap: wrap;
+}
+
+/* ---- 6. ACTUAL HELIUM BANG URL BAR BREAKOUT (exact image_5.png!) ---- */
+.cq-bang-breakout {
+  width: min(680px, 96%);
+  border-radius: 16px;
+  padding: 8px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--float-shadow);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cq-bang-pill-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 6px 10px;
+  border-radius: 999px;
+  border: 2px solid var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.cq-bang-pill-input input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.cq-bang-site-badge {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.cq-bang-dropdown-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.cq-bang-dropdown-row[data-active='true'] {
+  background: var(--accent-soft);
+}
+
+.cq-bang-dropdown-meta {
+  color: var(--ink-muted);
+  font-size: 12.5px;
+}
+
+/* Keep stacked 3D overlays comfortably inside the browser frame on 712px laptop screens */
+.assembly-stage .cq-bang-breakout {
+  padding: 6px;
+  gap: 2px;
+}
+
+.assembly-stage .cq-bang-dropdown-row {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.assembly-stage .cq-quicksearch-card {
+  padding: 9px;
+  gap: 2px;
+}
+
+.assembly-stage .cq-qs-input-box {
+  padding: 8px 12px;
+  margin-bottom: 4px;
+}
+
+.assembly-stage .cq-qs-row {
+  padding: 6px 10px;
+  font-size: 12.5px;
+}
+
+.assembly-stage .cq-qs-footer {
+  padding: 5px 10px 1px;
+  font-size: 11px;
+}
+
+/* ---- 7. ACTUAL CUQUI SETTINGS -> APPEARANCE (exact image_6.png!) ---- */
+.cq-settings-layout {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 186px 1fr;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.cq-settings-sidebar {
+  background: var(--bg-mid);
+  border-right: 1px solid var(--border);
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cq-settings-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13.5px;
+  padding: 2px 4px;
+}
+
+.cq-settings-brand img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.cq-settings-group-label {
+  display: block;
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  padding: 0 8px 5px;
+}
+
+.cq-settings-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 9px;
+  font-size: 12px;
+  color: var(--ink-2);
+  text-align: left;
+}
+
+.cq-settings-nav-item[data-active='true'] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.cq-settings-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--ink-2);
+  padding: 8px 6px 0;
+  border-top: 1px solid var(--border);
+}
+
+.cq-engine-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--https);
+}
+
+.cq-settings-main {
+  padding: 18px 28px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.cq-settings-main::-webkit-scrollbar {
+  display: none;
+}
+
+/* Exact Italianno cursive Appearance heading from image_6.png */
+.cq-settings-script-h1 {
+  margin: 0 0 12px;
+  font-family: 'Italianno', Georgia, serif;
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 0.9;
+  color: var(--accent);
+}
+
+.cq-settings-card-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.cq-settings-card-row[data-tint='true'] {
+  background: var(--bg-mid);
+}
+
+.cq-settings-themes-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.cq-theme-swatch-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--ink-2);
+  padding: 0;
+}
+
+.cq-theme-swatch-btn:hover {
+  color: var(--ink);
+}
+
+.cq-theme-mini {
+  width: 100%;
+  height: 48px;
+  border-radius: 9px;
+  padding: 6px 5px 5px;
+  display: grid;
+  grid-template-columns: 24% 1fr;
+  gap: 4px;
+  border: 1px solid var(--border);
+  position: relative;
+  transition: transform 140ms var(--ease-out);
+}
+
+.cq-theme-swatch-btn:hover .cq-theme-mini {
+  transform: translateY(-2px);
+}
+
+.cq-theme-swatch-btn[data-active='true'] .cq-theme-mini {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.cq-theme-mini span {
+  border-radius: 4px;
+}
+
+.cq-char-divider {
+  margin: 14px 0 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.cq-char-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 820px) {
+  .cq-start-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cq-left-widgets,
+  .cq-customize-drawer {
+    display: none;
+  }
+
+  .cq-settings-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cq-settings-sidebar {
+    display: none;
+  }
+
+  .cq-settings-themes-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
