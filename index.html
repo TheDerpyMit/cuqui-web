@@ -16,8 +16,49 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap"
       rel="stylesheet"
     />
+    <style>
+      #cuqui-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: grid;
+        place-items: center;
+        background: rgba(250, 244, 236, 0.86);
+        backdrop-filter: blur(44px);
+        -webkit-backdrop-filter: blur(44px);
+        opacity: 1;
+        transition: opacity 420ms ease, backdrop-filter 420ms ease, -webkit-backdrop-filter 420ms ease;
+      }
+      #cuqui-loader.is-done {
+        opacity: 0;
+        backdrop-filter: blur(0px);
+        -webkit-backdrop-filter: blur(0px);
+        pointer-events: none;
+      }
+      .cuqui-loader-ring {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 2.5px solid rgba(20, 17, 15, 0.12);
+        border-top-color: rgba(20, 17, 15, 0.72);
+        animation: cuqui-spin 0.8s linear infinite;
+      }
+      @keyframes cuqui-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cuqui-loader-ring {
+          animation-duration: 1.8s;
+        }
+      }
+    </style>
   </head>
   <body>
+    <div id="cuqui-loader" aria-hidden="true">
+      <div class="cuqui-loader-ring"></div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

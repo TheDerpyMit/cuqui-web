@@ -84,6 +84,39 @@ export function App() {
     if (meta) meta.setAttribute('content', themeMeta.swatches[0]);
   }, [displayedThemeId, themeMeta]);
 
+  useEffect(() => {
+    const loader = document.getElementById('cuqui-loader');
+    if (!loader) return;
+
+    let cancelled = false;
+    let removeTimer: number | undefined;
+    const minDelay = new Promise<void>((resolve) => window.setTimeout(resolve, 260));
+    const pageLoad =
+      document.readyState === 'complete'
+        ? Promise.resolve()
+        : new Promise<void>((resolve) => {
+            window.addEventListener('load', () => resolve(), { once: true });
+          });
+    const fontsReady = document.fonts?.ready ? document.fonts.ready.then(() => undefined) : Promise.resolve();
+    const safetyCap = new Promise<void>((resolve) => window.setTimeout(resolve, 1400));
+
+    Promise.all([minDelay, Promise.race([Promise.all([pageLoad, fontsReady]), safetyCap])]).then(() => {
+      if (cancelled) return;
+      requestAnimationFrame(() => {
+        if (cancelled) return;
+        loader.classList.add('is-done');
+        removeTimer = window.setTimeout(() => {
+          loader.remove();
+        }, 460);
+      });
+    });
+
+    return () => {
+      cancelled = true;
+      if (removeTimer !== undefined) window.clearTimeout(removeTimer);
+    };
+  }, []);
+
   return (
     <MotionConfig reducedMotion="user">
       <header className="site-header">
