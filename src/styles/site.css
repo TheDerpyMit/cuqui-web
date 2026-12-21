@@ -1358,13 +1358,93 @@ img {
   border-top: 1px solid var(--border);
 }
 
+/* Mobile navigation button & drawer (hidden on desktop/tablet) */
+.mobile-menu-btn {
+  display: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+}
+
+.mobile-nav-drawer {
+  display: none;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.mobile-nav-inner {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 0 16px;
+  gap: 2px;
+}
+
+.mobile-nav-inner a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 4px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.mobile-nav-inner a:last-child {
+  border-bottom: none;
+}
+
+.mobile-nav-ext {
+  color: var(--accent) !important;
+}
+
 /* ==========================================================================
-   Responsive
+   Responsive — Tablets & Phones
    ========================================================================== */
 
+@media (max-width: 1024px) {
+  .site-header-inner {
+    gap: 16px;
+  }
+
+  .site-nav {
+    gap: 18px;
+  }
+
+  .assembly-stage {
+    max-height: 520px;
+  }
+
+  .privacy-pillars {
+    width: 100%;
+  }
+}
+
 @media (max-width: 960px) {
+  .site-header-inner {
+    gap: 12px;
+  }
+
+  .site-nav {
+    gap: 14px;
+  }
+
+  .site-nav a {
+    font-size: 13px;
+  }
+
   .spec-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .spec-layout > * {
+    min-width: 0;
   }
 
   .spec-aside {
@@ -1377,37 +1457,179 @@ img {
 
   .footer-top {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+  }
+
+  .footer-game {
+    height: 220px;
   }
 }
 
 @media (max-width: 720px) {
-  .site-nav,
-  .header-swatches {
-    display: none;
+  :root {
+    --edge: 16px;
   }
 
   .site-header-inner {
+    height: 58px;
     grid-template-columns: 1fr auto;
+    gap: 10px;
+  }
+
+  .site-nav,
+  .header-swatches,
+  .header-github-btn {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .mobile-nav-drawer {
+    display: block;
+  }
+
+  .hero {
+    padding: 48px 0 36px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.4rem, 11vw, 3.4rem);
+  }
+
+  .hero-lead {
+    margin-top: 16px;
+    font-size: 15px;
+  }
+
+  .hero-actions {
+    margin-top: 24px;
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 320px;
+    margin-inline: auto;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .band {
+    padding: 52px 0;
+    scroll-margin-top: 62px;
+  }
+
+  .band-header {
+    margin-bottom: 30px;
+  }
+
+  .band-header p {
+    font-size: 14.5px;
   }
 
   .capability-grid,
-  .stats-grid,
   .privacy-pillars,
   .footer-top {
     grid-template-columns: 1fr;
   }
 
-  .download-row {
-    grid-template-columns: 1fr;
-    gap: 12px;
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .stat-cell {
+    padding: 20px 16px;
+  }
+
+  .stat-value {
+    font-size: clamp(1.55rem, 6.5vw, 2.2rem);
+  }
+
+  .capability-item {
+    padding: 18px 16px;
+  }
+
+  .download-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 20px 0;
+  }
+
+  .download-row .btn {
+    width: 100%;
+  }
+
+  .cli-tabs {
+    padding: 0 8px;
+    gap: 8px;
+  }
+
+  .cli-tab-group {
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .cli-tab-group::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cli-tab {
+    white-space: nowrap;
+    padding: 10px 9px;
+    font-size: 11px;
+  }
+
+  .cli-code {
+    padding: 14px 14px;
+    font-size: 11.5px;
+  }
+
+  /* Compact interactive mobile mode for 3D Showcase & Privacy Lock */
   .assembly-track,
   .privacy-track {
     height: auto;
   }
 
-  .assembly-sticky,
+  .assembly-sticky {
+    position: static;
+    height: auto;
+    min-height: 0;
+    padding: 36px var(--edge) 48px;
+    gap: 14px;
+    overflow: visible;
+  }
+
+  .assembly-stage {
+    width: 100%;
+    height: 480px;
+    max-height: 480px;
+    flex: none;
+  }
+
+  .assembly-overlay-layer {
+    padding: 0 8px;
+    gap: 8px;
+  }
+
+  .assembly-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    max-width: 420px;
+    border-radius: 14px;
+    padding: 4px;
+    gap: 4px;
+  }
+
+  .assembly-phase-btn {
+    padding: 7px 10px;
+    font-size: 11.5px;
+    border-radius: 10px;
+    text-align: center;
+  }
+
   .privacy-sticky {
     position: static;
     height: auto;
@@ -1415,11 +1637,123 @@ img {
     padding: 56px 0;
   }
 
+  .privacy-lock-stage {
+    width: 76px;
+    height: 92px;
+    margin-bottom: 10px;
+  }
+
+  .privacy-title {
+    font-size: clamp(1.9rem, 8.5vw, 2.5rem);
+  }
+
+  .privacy-callout {
+    font-size: 17px;
+  }
+
+  .privacy-sub {
+    font-size: 14px;
+  }
+
+  .privacy-actions {
+    flex-direction: column;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .privacy-actions .btn {
+    width: 100%;
+  }
+
+  /* Footer & Flappy Cuqui mini-game on phones */
+  .footer-top {
+    gap: 28px;
+    padding-bottom: 34px;
+  }
+
+  .footer-game {
+    height: 196px;
+  }
+
+  .footer-game-over {
+    font-size: 10.5px;
+    padding: 5px 10px;
+  }
+
+  .footer-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  /* SmartScreen Download Modal on phones */
+  .ss-backdrop {
+    padding: 12px;
+    align-items: flex-end;
+  }
+
   .ss-modal {
-    padding: 18px;
+    padding: 18px 16px;
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    gap: 12px;
+    border-radius: 14px;
+  }
+
+  .ss-steps {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .ss-step-btn {
+    font-size: 11.5px;
+    padding: 5px 10px;
   }
 
   .ws-window {
-    padding: 18px;
+    padding: 16px;
+    min-height: 188px;
+  }
+
+  .ws-heading {
+    font-size: 18px;
+  }
+
+  .ws-text {
+    font-size: 12.5px;
+  }
+
+  .ws-footer {
+    margin-top: 26px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ws-btn {
+    min-width: 96px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+
+  .ss-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ss-actions .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ws-callout-tag {
+    font-size: 9.5px;
+    padding: 2px 6px;
   }
 }

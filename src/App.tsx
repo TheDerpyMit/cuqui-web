@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
-import { ArrowRight, ArrowUpRight, Download } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Download, Menu, X } from 'lucide-react';
 import {
   CUQUI_ICON_URL,
   getThemeMeta,
@@ -69,6 +69,7 @@ export function App() {
     open: false,
     kind: 'installer',
   });
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const release = useLatestRelease();
 
   const openDownloadGuide = (kind: DownloadKind) => {
@@ -146,15 +147,45 @@ export function App() {
               href={release.repoUrl}
               target="_blank"
               rel="noreferrer"
-              className="btn btn-secondary btn-sm"
+              className="btn btn-secondary btn-sm header-github-btn"
             >
               GitHub <ArrowUpRight size={13} />
             </a>
             <a href="#download" className="btn btn-primary btn-sm">
               Download <ArrowRight size={13} />
             </a>
+            <button
+              type="button"
+              className="mobile-menu-btn"
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileMenuOpen}
+              onClick={() => setMobileMenuOpen((v) => !v)}
+            >
+              {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+            </button>
           </div>
         </div>
+
+        {mobileMenuOpen && (
+          <nav className="mobile-nav-drawer" aria-label="Mobile navigation">
+            <div className="container mobile-nav-inner">
+              <a href="#showcase" onClick={() => setMobileMenuOpen(false)}>Interface</a>
+              <a href="#bangs" onClick={() => setMobileMenuOpen(false)}>Bangs</a>
+              <a href="#themes" onClick={() => setMobileMenuOpen(false)}>Themes</a>
+              <a href="#privacy" onClick={() => setMobileMenuOpen(false)}>Privacy</a>
+              <a href="#download" onClick={() => setMobileMenuOpen(false)}>Download</a>
+              <a
+                href={release.repoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="mobile-nav-ext"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                GitHub Repository <ArrowUpRight size={14} />
+              </a>
+            </div>
+          </nav>
+        )}
       </header>
 
       <main id="top">

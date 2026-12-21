@@ -8,6 +8,7 @@ import {
   type SpaceNum,
 } from '../data/cuquiData';
 import { ShaderBackdropCanvas } from './ShaderBackdropCanvas';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import {
   CuquiBangBreakout,
   CuquiCalendarWidget,
@@ -90,6 +91,7 @@ export function Scroll3DAssembly({
   onPreviewTheme,
   shaderMood = 'fluid-warp',
 }: Scroll3DAssemblyProps) {
+  const isCompact = useMediaQuery('(max-width: 720px)');
   const trackRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: trackRef,
@@ -97,14 +99,23 @@ export function Scroll3DAssembly({
   });
   const smooth = useSpring(scrollYProgress, { stiffness: 135, damping: 26, mass: 0.42 });
 
-  const [phaseIdx, setPhaseIdx] = useState(0);
+  const [scrollPhaseIdx, setScrollPhaseIdx] = useState(0);
+  const [manualPhaseIdx, setManualPhaseIdx] = useState(0);
   const [spaceOverride, setSpaceOverride] = useState<SpaceNum | null>(null);
   const [bangText, setBangText] = useState('!pin doggy pics');
   const lastPreviewRef = useRef<CuquiThemeId | null>(null);
 
+  useEffect(() => {
+    if (isCompact && lastPreviewRef.current !== null) {
+      lastPreviewRef.current = null;
+      onPreviewTheme(null);
+    }
+  }, [isCompact, onPreviewTheme]);
+
   useMotionValueEvent(smooth, 'change', (v) => {
+    if (isCompact) return;
     const nextPhase = v < 0.15 ? 0 : v < 0.285 ? 1 : v < 0.415 ? 2 : 3;
-    setPhaseIdx((prev) => (prev === nextPhase ? prev : nextPhase));
+    setScrollPhaseIdx((prev) => (prev === nextPhase ? prev : nextPhase));
 
     // Smoothly step through all core Cuqui themes over a wide scroll runway (0.45 -> 0.95, ~47.5vh per theme),
     // then restore the user's normal theme cleanly once they finish or leave the section.
@@ -124,6 +135,8 @@ export function Scroll3DAssembly({
   useEffect(() => {
     return () => onPreviewTheme(null);
   }, [onPreviewTheme]);
+
+  const phaseIdx = isCompact ? manualPhaseIdx : scrollPhaseIdx;
 
   useEffect(() => {
     if (phaseIdx !== 3 && spaceOverride === 2) {
@@ -181,13 +194,17 @@ export function Scroll3DAssembly({
   const settingsOpacity = useTransform(smooth, [0.395, 0.435], [0, 1]);
   const startPageOpacity = useTransform(smooth, [0.39, 0.43], [1, 0]);
 
-  const scrollToPhase = (frac: number) => {
+  const goToPhase = (idx: number) => {
+    if (isCompact) {
+      setManualPhaseIdx(idx);
+      return;
+    }
     const track = trackRef.current;
     if (!track) return;
     const rect = track.getBoundingClientRect();
     const top = window.scrollY + rect.top;
     const travel = Math.max(1, track.offsetHeight - window.innerHeight);
-    window.scrollTo({ top: top + travel * frac, behavior: 'smooth' });
+    window.scrollTo({ top: top + travel * PHASES[idx].scrollFrac, behavior: 'smooth' });
   };
 
   const currentPhase = PHASES[phaseIdx];
@@ -204,31 +221,39 @@ export function Scroll3DAssembly({
           <div className="assembly-3d-shell-wrap">
             <motion.div
               className="cuqui-window-shell"
-              style={{
-                rotateX: shellRotateX,
-                rotateY: shellRotateY,
-                scale: shellScale,
-              }}
+              style={
+                isCompact
+                  ? undefined
+                  : {
+                      rotateX: shellRotateX,
+                      rotateY: shellRotateY,
+                      scale: shellScale,
+                    }
+              }
             >
               <motion.div
-                style={{
-                  y: chromeY,
-                  z: chromeZ,
-                  opacity: chromeOpacity,
-                  transformStyle: 'preserve-3d',
-                }}
+                style={
+                  isCompact
+                    ? undefined
+                    : {
+                        y: chromeY,
+                        z: chromeZ,
+                        opacity: chromeOpacity,
+                        transformStyle: 'preserve-3d',
+                      }
+                }
               >
                 <CuquiChromeBar
                   activeSpace={activeSpace}
                   onSelectSpace={(s) => {
                     setSpaceOverride(s);
-                    if (s === 2) scrollToPhase(0.48);
-                    else if (phaseIdx === 3) scrollToPhase(0.11);
+                    if (s === 2) goToPhase(3);
+                    else if (phaseIdx === 3) goToPhase(0);
                   }}
                   activeTabTitle={isSettingsView ? 'Cuqui Settings' : 'Start Page'}
                   urlDisplay={phaseIdx === 1 ? bangText : undefined}
-                  onClickTab={(t) => scrollToPhase(t === 'settings' ? 0.48 : 0.11)}
-                  onOpenQuickSearch={() => scrollToPhase(0.22)}
+                  onClickTab={(t) => goToPhase(t === 'settings' ? 3 : 0)}
+                  onOpenQuickSearch={() => goToPhase(1)}
                   highlightSpaces={isSettingsView}
                 />
               </motion.div>
@@ -243,32 +268,41 @@ export function Scroll3DAssembly({
                     style={{
                       position: 'absolute',
                       inset: 0,
-                      opacity: startPageOpacity,
+                      opacity: isCompact ? (isSettingsView ? 0 : 1) : startPageOpacity,
                       pointerEvents: isSettingsView ? 'none' : 'auto',
-                      transformStyle: 'preserve-3d',
+                      transformStyle: isCompact ? undefined : 'preserve-3d',
+                      transition: isCompact ? 'opacity 220ms ease' : undefined,
                     }}
                   >
                     <div className="cq-start-grid">
                       <motion.div
                         className="cq-left-widgets"
-                        style={{
-                          x: leftWidgetsX,
-                          y: leftWidgetsY,
-                          z: leftWidgetsZ,
-                          rotateY: leftWidgetsRotateY,
-                        }}
+                        style={
+                          isCompact
+                            ? undefined
+                            : {
+                                x: leftWidgetsX,
+                                y: leftWidgetsY,
+                                z: leftWidgetsZ,
+                                rotateY: leftWidgetsRotateY,
+                              }
+                        }
                       >
                         <CuquiCalendarWidget editing={isEditingWidgets} />
                         <CuquiWeatherWidget editing={isEditingWidgets} />
                       </motion.div>
 
                       <motion.div
-                        style={{
-                          y: centerY,
-                          z: centerZ,
-                          scale: centerScale,
-                          transformStyle: 'preserve-3d',
-                        }}
+                        style={
+                          isCompact
+                            ? undefined
+                            : {
+                                y: centerY,
+                                z: centerZ,
+                                scale: centerScale,
+                                transformStyle: 'preserve-3d',
+                              }
+                        }
                       >
                         <CuquiStartCenter editing={isEditingWidgets} interactiveSearch={phaseIdx === 0} />
                       </motion.div>
@@ -278,11 +312,11 @@ export function Scroll3DAssembly({
 
                     <motion.div
                       className="cq-start-tools"
-                      style={{ x: toolsX, y: toolsY, z: toolsZ }}
+                      style={isCompact ? undefined : { x: toolsX, y: toolsY, z: toolsZ }}
                     >
                       <button
                         type="button"
-                        onClick={() => scrollToPhase(isEditingWidgets ? 0.11 : 0.35)}
+                        onClick={() => goToPhase(isEditingWidgets ? 0 : 2)}
                       >
                         {isEditingWidgets ? <X size={13} /> : <SlidersHorizontal size={13} />}
                         {isEditingWidgets ? 'Done' : 'Customize'}
@@ -290,7 +324,7 @@ export function Scroll3DAssembly({
                       <button
                         type="button"
                         aria-label="Open Cuqui Settings"
-                        onClick={() => scrollToPhase(0.48)}
+                        onClick={() => goToPhase(3)}
                       >
                         <Settings size={14} />
                       </button>
@@ -298,19 +332,30 @@ export function Scroll3DAssembly({
                   </motion.div>
 
                   <motion.div
-                    style={{
-                      position: 'absolute',
-                      inset: 0,
-                      zIndex: 14,
-                      opacity: drawerOpacity,
-                      x: drawerX,
-                      z: drawerZ,
-                      rotateY: drawerRotateY,
-                      pointerEvents: phaseIdx === 2 ? 'auto' : 'none',
-                      transformStyle: 'preserve-3d',
-                    }}
+                    style={
+                      isCompact
+                        ? {
+                            position: 'absolute',
+                            inset: 0,
+                            zIndex: 14,
+                            opacity: phaseIdx === 2 ? 1 : 0,
+                            pointerEvents: phaseIdx === 2 ? 'auto' : 'none',
+                            transition: 'opacity 220ms ease',
+                          }
+                        : {
+                            position: 'absolute',
+                            inset: 0,
+                            zIndex: 14,
+                            opacity: drawerOpacity,
+                            x: drawerX,
+                            z: drawerZ,
+                            rotateY: drawerRotateY,
+                            pointerEvents: phaseIdx === 2 ? 'auto' : 'none',
+                            transformStyle: 'preserve-3d',
+                          }
+                    }
                   >
-                    <CuquiCustomizeInspector onClose={() => scrollToPhase(0.11)} />
+                    <CuquiCustomizeInspector onClose={() => goToPhase(0)} />
                   </motion.div>
 
                   <motion.div
@@ -318,8 +363,9 @@ export function Scroll3DAssembly({
                       position: 'absolute',
                       inset: 0,
                       zIndex: 12,
-                      opacity: settingsOpacity,
+                      opacity: isCompact ? (isSettingsView ? 1 : 0) : settingsOpacity,
                       pointerEvents: isSettingsView ? 'auto' : 'none',
+                      transition: isCompact ? 'opacity 220ms ease' : undefined,
                     }}
                   >
                     <CuquiSettingsAppearance
@@ -338,8 +384,9 @@ export function Scroll3DAssembly({
                       inset: 0,
                       zIndex: 15,
                       background: '#000',
-                      opacity: baseDimOpacity,
+                      opacity: isCompact ? (phaseIdx === 1 ? 0.24 : 0) : baseDimOpacity,
                       pointerEvents: 'none',
+                      transition: isCompact ? 'opacity 220ms ease' : undefined,
                     }}
                   />
                 </div>
@@ -350,34 +397,43 @@ export function Scroll3DAssembly({
           <motion.div
             className="assembly-overlay-layer"
             style={{
-              opacity: overlayOpacity,
+              opacity: isCompact ? (phaseIdx === 1 ? 1 : 0) : overlayOpacity,
               pointerEvents: phaseIdx === 1 ? 'auto' : 'none',
+              transition: isCompact ? 'opacity 220ms ease' : undefined,
             }}
           >
             <motion.div
-              style={{
-                width: '100%',
-                display: 'flex',
-                justifyContent: 'center',
-                y: bangFloatY,
-                scale: bangFloatScale,
-              }}
+              style={
+                isCompact
+                  ? { width: '100%', display: 'flex', justifyContent: 'center' }
+                  : {
+                      width: '100%',
+                      display: 'flex',
+                      justifyContent: 'center',
+                      y: bangFloatY,
+                      scale: bangFloatScale,
+                    }
+              }
             >
               <CuquiBangBreakout value={bangText} onChange={setBangText} />
             </motion.div>
 
             <motion.div
-              style={{
-                width: '100%',
-                display: 'flex',
-                justifyContent: 'center',
-                y: qsFloatY,
-                scale: qsFloatScale,
-              }}
+              style={
+                isCompact
+                  ? { width: '100%', display: 'flex', justifyContent: 'center' }
+                  : {
+                      width: '100%',
+                      display: 'flex',
+                      justifyContent: 'center',
+                      y: qsFloatY,
+                      scale: qsFloatScale,
+                    }
+              }
             >
               <CuquiQuickSearchCard
                 onSelectAction={(id) => {
-                  if (id === 'act3') scrollToPhase(0.48);
+                  if (id === 'act3') goToPhase(3);
                 }}
               />
             </motion.div>
@@ -393,7 +449,7 @@ export function Scroll3DAssembly({
               aria-selected={phaseIdx === idx}
               data-active={phaseIdx === idx}
               className="assembly-phase-btn"
-              onClick={() => scrollToPhase(phase.scrollFrac)}
+              onClick={() => goToPhase(idx)}
             >
               {phase.label}
             </button>

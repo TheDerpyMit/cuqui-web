@@ -1076,8 +1076,7 @@
     grid-template-columns: 1fr;
   }
 
-  .cq-left-widgets,
-  .cq-customize-drawer {
+  .cq-left-widgets {
     display: none;
   }
 
@@ -1089,7 +1088,185 @@
     display: none;
   }
 
+  .cq-settings-main {
+    padding: 16px 18px;
+  }
+
   .cq-settings-themes-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .cq-chrome {
+    padding: 5px 7px;
+    gap: 4px;
+  }
+
+  .cq-tabstrip {
+    height: 28px;
+  }
+
+  .cq-tab-pill {
+    min-width: 0;
+    max-width: 148px;
+    height: 26px;
+    padding: 0 8px;
+    font-size: 11px;
+  }
+
+  .cq-tab-inactive,
+  .cq-win-controls {
+    display: none;
+  }
+
+  .cq-navbar {
+    gap: 6px;
+    height: 30px;
+  }
+
+  .cq-nav-left .cq-nav-btn:nth-child(3) {
+    display: none;
+  }
+
+  .cq-nav-btn {
+    width: 24px;
+    height: 24px;
+  }
+
+  .cq-urlbar {
+    min-width: 0;
+    overflow: hidden;
+    height: 28px;
+    font-size: 11px;
+    padding: 0 8px;
+    gap: 5px;
+  }
+
+  .cq-urlbar > span:not(.cq-engine-chip) {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .cq-spaces-pill {
+    gap: 2px;
+    padding: 2px;
+    flex-shrink: 0;
+  }
+
+  .cq-space-btn {
+    width: 20px;
+    height: 20px;
+    font-size: 10.5px;
+  }
+
+  .cq-start-grid {
+    padding: 10px 10px 64px;
+    align-content: start;
+  }
+
+  .cq-start-center {
+    gap: 10px;
+  }
+
+  .cq-start-greeting {
+    font-size: 18px;
+  }
+
+  .cq-shortcuts-grid {
+    gap: 5px;
+  }
+
+  .cq-shortcut-tile {
+    padding: 6px 3px;
+  }
+
+  .cq-shortcut-label {
+    font-size: 9.5px;
+  }
+
+  .cq-start-quote {
+    font-size: 11px;
+    margin-top: 2px;
+  }
+
+  .cq-start-tools {
+    bottom: 8px;
+    right: 10px;
+  }
+
+  .cq-customize-drawer {
+    width: min(248px, calc(100% - 16px));
+    right: 8px;
+    top: 8px;
+    bottom: 8px;
+  }
+
+  .cq-bang-breakout {
+    width: 100%;
+    padding: 6px;
+  }
+
+  .cq-bang-pill-input {
+    padding: 5px 6px 5px 8px;
+    gap: 6px;
+  }
+
+  .cq-bang-pill-input input {
+    font-size: 13px;
+  }
+
+  .cq-bang-site-badge {
+    padding: 3px 8px;
+    font-size: 11px;
+  }
+
+  .cq-bang-dropdown-row {
+    padding: 7px 8px;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .cq-bang-dropdown-meta {
+    display: none;
+  }
+
+  .cq-quicksearch-card {
+    width: 100%;
+    padding: 8px;
+  }
+
+  .cq-qs-footer {
+    display: none;
+  }
+
+  .cq-settings-main {
+    padding: 14px 14px;
+  }
+
+  .cq-settings-script-h1 {
+    font-size: 36px;
+    margin-bottom: 8px;
+  }
+
+  .cq-settings-card-row {
+    padding: 8px 10px;
+    font-size: 11.5px;
+  }
+
+  .cq-settings-themes-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .cq-theme-mini {
+    height: 40px;
+  }
+
+  .cq-char-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
   }
 }

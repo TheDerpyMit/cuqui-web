@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
-import { motion, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react';
+import { motion, motionValue, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import type { LiveRelease } from '../hooks/useLatestRelease';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 
 const VERT_SRC = `
 attribute vec2 a_pos;
@@ -183,12 +184,14 @@ export function PrivacyLockSection({
   bgHex: string;
   inkHex: string;
 }) {
+  const isCompact = useMediaQuery('(max-width: 720px)');
   const trackRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: trackRef,
     offset: ['start start', 'end end'],
   });
   const smooth = useSpring(scrollYProgress, { stiffness: 150, damping: 24, mass: 0.42 });
+  const staticLock = useRef(motionValue(1)).current;
 
   // 1. Full-screen entrance (0.00 -> 0.34): Padlock is dead center, large, shackle open -> snaps shut
   const shackleY = useTransform(smooth, [0.06, 0.30], [-26, 0]);
@@ -211,17 +214,17 @@ export function PrivacyLockSection({
   return (
     <section id="privacy" ref={trackRef} className="privacy-track" aria-labelledby="privacy-heading">
       <div className="privacy-sticky">
-        <PrivacyMatrixShader bgHex={bgHex} inkHex={inkHex} lockProgress={shaderLock} />
+        <PrivacyMatrixShader bgHex={bgHex} inkHex={inkHex} lockProgress={isCompact ? staticLock : shaderLock} />
 
         <div className="container privacy-inner">
           {/* Pure Monochrome Apple-Style Scroll-Driven Padlock */}
           <motion.div
             className="privacy-lock-stage"
-            style={{ scale: lockGroupScale, y: lockGroupY }}
+            style={isCompact ? { scale: 0.88, y: 0 } : { scale: lockGroupScale, y: lockGroupY }}
             aria-hidden="true"
           >
             <svg viewBox="0 0 120 144" className="privacy-lock-svg" fill="none">
-              <motion.g style={{ y: shackleY }}>
+              <motion.g style={isCompact ? { y: 0 } : { y: shackleY }}>
                 <path
                   d="M36 66 V42 C36 27.6 46.7 16 60 16 C73.3 16 84 27.6 84 42 V66"
                   stroke="currentColor"
@@ -230,7 +233,7 @@ export function PrivacyLockSection({
                 />
               </motion.g>
 
-              <motion.g style={{ y: lockBodyY }}>
+              <motion.g style={isCompact ? { y: 0 } : { y: lockBodyY }}>
                 <rect
                   x="18"
                   y="60"
@@ -250,7 +253,7 @@ export function PrivacyLockSection({
           {/* Optical Blur-to-Sharp Copy Reveal (zero cheesy badge or random ASCII) */}
           <motion.div
             className="privacy-copy"
-            style={{ opacity: copyOpacity, y: copyY, filter: copyFilter }}
+            style={isCompact ? { opacity: 1, y: 0 } : { opacity: copyOpacity, y: copyY, filter: copyFilter }}
           >
             <h2 id="privacy-heading" className="privacy-title">
               Zero tracking. Completely <em>open source</em>.
@@ -266,7 +269,7 @@ export function PrivacyLockSection({
 
           <motion.div
             className="privacy-pillars"
-            style={{ opacity: pillarsOpacity, y: pillarsY, filter: pillarsFilter }}
+            style={isCompact ? { opacity: 1, y: 0 } : { opacity: pillarsOpacity, y: pillarsY, filter: pillarsFilter }}
           >
             <div className="privacy-pillar">
               <h3>100% Open Source</h3>
@@ -284,7 +287,7 @@ export function PrivacyLockSection({
 
           <motion.div
             className="privacy-actions"
-            style={{ opacity: pillarsOpacity, y: pillarsY }}
+            style={isCompact ? { opacity: 1, y: 0 } : { opacity: pillarsOpacity, y: pillarsY }}
           >
             <a href="#download" className="btn btn-primary btn-lg">
               Build Cuqui yourself

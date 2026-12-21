@@ -416,21 +416,27 @@ export function FooterFlappyGame() {
       return computed || '#141923';
     };
 
+    const getBirdX = (w: number) =>
+      w < 520 ? Math.max(w * 0.24, 60) : Math.min(Math.max(w * 0.28, 110), 300);
+
+    const getPipeSpacing = (w: number) => (w < 520 ? 205 : PIPE_SPACING);
+
     const seedScene = (w: number, h: number) => {
       s.birdY = h * 0.48;
       s.birdVy = 0;
       s.flapPulse = 0;
       s.score = 0;
       s.nextFrameNum = 1;
-      const gapH = Math.max(88, Math.min(106, h * 0.43));
-      const startX = Math.max(w * 0.50, 340);
-      const count = Math.max(3, Math.ceil((w + 180) / PIPE_SPACING));
+      const gapH = Math.max(84, Math.min(106, h * 0.44));
+      const spacing = getPipeSpacing(w);
+      const startX = Math.max(w * 0.52, getBirdX(w) + 165);
+      const count = Math.max(3, Math.ceil((w + 180) / spacing));
       s.pipes = Array.from({ length: count }, (_, i) => {
-        const minGapY = gapH * 0.5 + 28;
-        const maxGapY = h - gapH * 0.5 - 30;
+        const minGapY = gapH * 0.5 + 24;
+        const maxGapY = h - gapH * 0.5 - 26;
         const frac = i === 0 ? 0.5 : 0.25 + ((i * 0.37) % 0.52);
         return {
-          x: startX + i * PIPE_SPACING,
+          x: startX + i * spacing,
           gapY: minGapY + (maxGapY - minGapY) * frac,
           gapH,
           width: PIPE_WIDTH,
@@ -447,8 +453,8 @@ export function FooterFlappyGame() {
 
     const resize = () => {
       const rect = wrap.getBoundingClientRect();
-      const w = Math.max(300, Math.floor(rect.width));
-      const h = Math.max(190, Math.floor(rect.height));
+      const w = Math.max(260, Math.floor(rect.width));
+      const h = Math.max(180, Math.floor(rect.height));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
@@ -480,15 +486,16 @@ export function FooterFlappyGame() {
 
       if (s.phase === 'idle') {
         // Place first pipe comfortably ahead of bird so start always feels fair
-        const birdX = Math.min(Math.max(s.width * 0.28, 110), 300);
-        const firstPipeX = Math.max(birdX + 260, s.width * 0.54);
-        const gapH = Math.max(88, Math.min(106, s.height * 0.43));
-        const minGapY = gapH * 0.5 + 28;
-        const maxGapY = s.height - gapH * 0.5 - 30;
-        const count = Math.max(3, Math.ceil((s.width + 180) / PIPE_SPACING));
+        const birdX = getBirdX(s.width);
+        const spacing = getPipeSpacing(s.width);
+        const firstPipeX = Math.max(birdX + (s.width < 520 ? 190 : 260), s.width * 0.54);
+        const gapH = Math.max(84, Math.min(106, s.height * 0.44));
+        const minGapY = gapH * 0.5 + 24;
+        const maxGapY = s.height - gapH * 0.5 - 26;
+        const count = Math.max(3, Math.ceil((s.width + 180) / spacing));
         s.nextFrameNum = 1;
         s.pipes = Array.from({ length: count }, (_, i) => ({
-          x: firstPipeX + i * PIPE_SPACING,
+          x: firstPipeX + i * spacing,
           gapY: minGapY + (maxGapY - minGapY) * (i === 0 ? 0.5 : 0.18 + Math.random() * 0.64),
           gapH,
           width: PIPE_WIDTH,
@@ -533,7 +540,8 @@ export function FooterFlappyGame() {
 
       const w = s.width;
       const h = s.height;
-      const birdX = Math.min(Math.max(w * 0.28, 110), 300);
+      const birdX = getBirdX(w);
+      const spacing = getPipeSpacing(w);
       const speed = Math.min(MAX_SPEED, BASE_SPEED + s.score * 2.4);
 
       s.flapPulse = Math.max(0, s.flapPulse - dt * 3.8);
@@ -565,13 +573,13 @@ export function FooterFlappyGame() {
           if (p.x > rightmost) rightmost = p.x;
         }
 
-        const gapH = Math.max(88, Math.min(106, h * 0.43));
-        const minGapY = gapH * 0.5 + 26;
-        const maxGapY = h - gapH * 0.5 - 28;
+        const gapH = Math.max(84, Math.min(106, h * 0.44));
+        const minGapY = gapH * 0.5 + 24;
+        const maxGapY = h - gapH * 0.5 - 26;
 
         for (const p of s.pipes) {
           if (p.x + p.width + 12 < 0) {
-            p.x = Math.max(w + 24, rightmost + PIPE_SPACING);
+            p.x = Math.max(w + 24, rightmost + spacing);
             rightmost = p.x;
             p.gapH = gapH;
             p.gapY = minGapY + Math.random() * (maxGapY - minGapY);
