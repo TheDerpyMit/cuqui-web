@@ -41,7 +41,7 @@ const PHASES = [
   {
     id: 'assemble',
     label: 'Start Page',
-    scrollFrac: 0.18,
+    scrollFrac: 0.11,
     heading: (
       <>
         Every layer of Cuqui, <em>assembled</em>.
@@ -52,7 +52,7 @@ const PHASES = [
   {
     id: 'bangs',
     label: 'Bangs & Quick Search',
-    scrollFrac: 0.37,
+    scrollFrac: 0.22,
     heading: (
       <>
         10,731 Helium bangs &amp; <em>instant</em> search.
@@ -63,7 +63,7 @@ const PHASES = [
   {
     id: 'widgets',
     label: 'Free Placement Widgets',
-    scrollFrac: 0.58,
+    scrollFrac: 0.35,
     heading: (
       <>
         Arrange every widget <em>freely</em>.
@@ -74,7 +74,7 @@ const PHASES = [
   {
     id: 'themes',
     label: 'Spaces & Themes',
-    scrollFrac: 0.80,
+    scrollFrac: 0.48,
     heading: (
       <>
         Switch Spaces, <em>recolor</em> everything.
@@ -103,14 +103,14 @@ export function Scroll3DAssembly({
   const lastPreviewRef = useRef<CuquiThemeId | null>(null);
 
   useMotionValueEvent(smooth, 'change', (v) => {
-    const nextPhase = v < 0.25 ? 0 : v < 0.48 ? 1 : v < 0.69 ? 2 : 3;
+    const nextPhase = v < 0.15 ? 0 : v < 0.285 ? 1 : v < 0.415 ? 2 : 3;
     setPhaseIdx((prev) => (prev === nextPhase ? prev : nextPhase));
 
-    // Smoothly step through all core Cuqui themes while scrolling through Spaces & Themes (0.71 -> 0.96),
+    // Smoothly step through all core Cuqui themes over a wide scroll runway (0.45 -> 0.95, ~47.5vh per theme),
     // then restore the user's normal theme cleanly once they finish or leave the section.
     let nextPreview: CuquiThemeId | null = null;
-    if (v >= 0.71 && v < 0.96) {
-      const t = (v - 0.71) / (0.96 - 0.71);
+    if (v >= 0.45 && v < 0.95) {
+      const t = (v - 0.45) / (0.95 - 0.45);
       const idx = Math.min(SCROLL_THEME_CYCLE.length - 1, Math.floor(t * SCROLL_THEME_CYCLE.length));
       nextPreview = SCROLL_THEME_CYCLE[idx];
     }
@@ -138,48 +138,48 @@ export function Scroll3DAssembly({
 
   // ---- CONTINUOUS 3D SCROLL TRANSFORMS ----
 
-  const shellRotateX = useTransform(smooth, [0, 0.18, 0.31, 0.44, 0.56, 0.69, 0.78], [15, 0, 5, 5, 3.5, 0, 0]);
-  const shellRotateY = useTransform(smooth, [0, 0.18, 0.31, 0.47, 0.58, 0.70, 1], [-5, 0, 0, 0, -3.5, 0, 0]);
-  const shellScale = useTransform(smooth, [0, 0.18, 0.32, 0.45, 0.58, 0.72, 1], [0.91, 1, 0.955, 0.955, 0.985, 1, 1]);
+  const shellRotateX = useTransform(smooth, [0, 0.11, 0.185, 0.265, 0.335, 0.415, 0.46], [15, 0, 5, 5, 3.5, 0, 0]);
+  const shellRotateY = useTransform(smooth, [0, 0.11, 0.185, 0.28, 0.35, 0.42, 1], [-5, 0, 0, 0, -3.5, 0, 0]);
+  const shellScale = useTransform(smooth, [0, 0.11, 0.19, 0.27, 0.35, 0.43, 1], [0.91, 1, 0.955, 0.955, 0.985, 1, 1]);
 
   // Part 1: Top Tab Strip + Nav Bar + Spaces drops in from above in 3D
-  const chromeY = useTransform(smooth, [0, 0.18], [-72, 0]);
-  const chromeZ = useTransform(smooth, [0, 0.18], [80, 0]);
-  const chromeOpacity = useTransform(smooth, [0, 0.12], [0.25, 1]);
+  const chromeY = useTransform(smooth, [0, 0.11], [-72, 0]);
+  const chromeZ = useTransform(smooth, [0, 0.11], [80, 0]);
+  const chromeOpacity = useTransform(smooth, [0, 0.075], [0.25, 1]);
 
   // Part 2: Left Calendar & Weather Widgets fly in from left in 3D, then pop out during Customize
-  const leftWidgetsX = useTransform(smooth, [0, 0.18, 0.48, 0.58, 0.68], [-145, 0, 0, -10, 0]);
-  const leftWidgetsY = useTransform(smooth, [0, 0.18], [26, 0]);
-  const leftWidgetsZ = useTransform(smooth, [0, 0.18, 0.48, 0.58, 0.68], [115, 0, 0, 44, 0]);
-  const leftWidgetsRotateY = useTransform(smooth, [0, 0.18, 0.48, 0.58, 0.68], [15, 0, 0, 6, 0]);
+  const leftWidgetsX = useTransform(smooth, [0, 0.11, 0.29, 0.35, 0.41], [-145, 0, 0, -10, 0]);
+  const leftWidgetsY = useTransform(smooth, [0, 0.11], [26, 0]);
+  const leftWidgetsZ = useTransform(smooth, [0, 0.11, 0.29, 0.35, 0.41], [115, 0, 0, 44, 0]);
+  const leftWidgetsRotateY = useTransform(smooth, [0, 0.11, 0.29, 0.35, 0.41], [15, 0, 0, 6, 0]);
 
   // Part 3: Center Start Page Stack rises from depth
-  const centerY = useTransform(smooth, [0, 0.18], [44, 0]);
-  const centerZ = useTransform(smooth, [0, 0.18, 0.48, 0.58, 0.68], [-32, 0, 0, 24, 0]);
-  const centerScale = useTransform(smooth, [0, 0.18], [0.92, 1]);
+  const centerY = useTransform(smooth, [0, 0.11], [44, 0]);
+  const centerZ = useTransform(smooth, [0, 0.11, 0.29, 0.35, 0.41], [-32, 0, 0, 24, 0]);
+  const centerScale = useTransform(smooth, [0, 0.11], [0.92, 1]);
 
   // Part 4: Bottom-right Customize pill glides in from bottom-right
-  const toolsX = useTransform(smooth, [0, 0.18], [80, 0]);
-  const toolsY = useTransform(smooth, [0, 0.18], [46, 0]);
-  const toolsZ = useTransform(smooth, [0, 0.18], [75, 0]);
+  const toolsX = useTransform(smooth, [0, 0.11], [80, 0]);
+  const toolsY = useTransform(smooth, [0, 0.11], [46, 0]);
+  const toolsZ = useTransform(smooth, [0, 0.11], [75, 0]);
 
   // Phase B Floating Overlays (Isolated top stacking layer — zero 3D clipping)
-  const overlayOpacity = useTransform(smooth, [0.23, 0.30, 0.43, 0.49], [0, 1, 1, 0]);
-  const bangFloatY = useTransform(smooth, [0.23, 0.31, 0.43, 0.49], [-24, 0, 0, -18]);
-  const bangFloatScale = useTransform(smooth, [0.23, 0.31, 0.43, 0.49], [0.95, 1, 1, 0.96]);
-  const qsFloatY = useTransform(smooth, [0.24, 0.32, 0.43, 0.49], [28, 0, 0, 20]);
-  const qsFloatScale = useTransform(smooth, [0.24, 0.32, 0.43, 0.49], [0.94, 1, 1, 0.96]);
-  const baseDimOpacity = useTransform(smooth, [0.23, 0.31, 0.43, 0.49], [0, 0.24, 0.24, 0]);
+  const overlayOpacity = useTransform(smooth, [0.14, 0.18, 0.26, 0.295], [0, 1, 1, 0]);
+  const bangFloatY = useTransform(smooth, [0.14, 0.185, 0.26, 0.295], [-24, 0, 0, -18]);
+  const bangFloatScale = useTransform(smooth, [0.14, 0.185, 0.26, 0.295], [0.95, 1, 1, 0.96]);
+  const qsFloatY = useTransform(smooth, [0.145, 0.19, 0.26, 0.295], [28, 0, 0, 20]);
+  const qsFloatScale = useTransform(smooth, [0.145, 0.19, 0.26, 0.295], [0.94, 1, 1, 0.96]);
+  const baseDimOpacity = useTransform(smooth, [0.14, 0.185, 0.26, 0.295], [0, 0.24, 0.24, 0]);
 
   // Phase C Floating 3D Customize Drawer glides in from the right
-  const drawerOpacity = useTransform(smooth, [0.48, 0.55, 0.64, 0.69], [0, 1, 1, 0]);
-  const drawerX = useTransform(smooth, [0.48, 0.56, 0.64, 0.69], [190, 0, 0, 170]);
-  const drawerZ = useTransform(smooth, [0.48, 0.56, 0.64, 0.69], [20, 80, 80, 110]);
-  const drawerRotateY = useTransform(smooth, [0.48, 0.56, 0.64, 0.69], [-12, 0, 0, -8]);
+  const drawerOpacity = useTransform(smooth, [0.29, 0.33, 0.385, 0.415], [0, 1, 1, 0]);
+  const drawerX = useTransform(smooth, [0.29, 0.335, 0.385, 0.415], [190, 0, 0, 170]);
+  const drawerZ = useTransform(smooth, [0.29, 0.335, 0.385, 0.415], [20, 80, 80, 110]);
+  const drawerRotateY = useTransform(smooth, [0.29, 0.335, 0.385, 0.415], [-12, 0, 0, -8]);
 
   // Phase D Crossfade into Actual Cuqui Settings -> Appearance
-  const settingsOpacity = useTransform(smooth, [0.66, 0.72], [0, 1]);
-  const startPageOpacity = useTransform(smooth, [0.65, 0.71], [1, 0]);
+  const settingsOpacity = useTransform(smooth, [0.395, 0.435], [0, 1]);
+  const startPageOpacity = useTransform(smooth, [0.39, 0.43], [1, 0]);
 
   const scrollToPhase = (frac: number) => {
     const track = trackRef.current;
@@ -222,13 +222,13 @@ export function Scroll3DAssembly({
                   activeSpace={activeSpace}
                   onSelectSpace={(s) => {
                     setSpaceOverride(s);
-                    if (s === 2) scrollToPhase(0.76);
-                    else if (phaseIdx === 3) scrollToPhase(0.18);
+                    if (s === 2) scrollToPhase(0.48);
+                    else if (phaseIdx === 3) scrollToPhase(0.11);
                   }}
                   activeTabTitle={isSettingsView ? 'Cuqui Settings' : 'Start Page'}
                   urlDisplay={phaseIdx === 1 ? bangText : undefined}
-                  onClickTab={(t) => scrollToPhase(t === 'settings' ? 0.76 : 0.18)}
-                  onOpenQuickSearch={() => scrollToPhase(0.37)}
+                  onClickTab={(t) => scrollToPhase(t === 'settings' ? 0.48 : 0.11)}
+                  onOpenQuickSearch={() => scrollToPhase(0.22)}
                   highlightSpaces={isSettingsView}
                 />
               </motion.div>
@@ -282,7 +282,7 @@ export function Scroll3DAssembly({
                     >
                       <button
                         type="button"
-                        onClick={() => scrollToPhase(isEditingWidgets ? 0.18 : 0.58)}
+                        onClick={() => scrollToPhase(isEditingWidgets ? 0.11 : 0.35)}
                       >
                         {isEditingWidgets ? <X size={13} /> : <SlidersHorizontal size={13} />}
                         {isEditingWidgets ? 'Done' : 'Customize'}
@@ -290,7 +290,7 @@ export function Scroll3DAssembly({
                       <button
                         type="button"
                         aria-label="Open Cuqui Settings"
-                        onClick={() => scrollToPhase(0.76)}
+                        onClick={() => scrollToPhase(0.48)}
                       >
                         <Settings size={14} />
                       </button>
@@ -310,7 +310,7 @@ export function Scroll3DAssembly({
                       transformStyle: 'preserve-3d',
                     }}
                   >
-                    <CuquiCustomizeInspector onClose={() => scrollToPhase(0.18)} />
+                    <CuquiCustomizeInspector onClose={() => scrollToPhase(0.11)} />
                   </motion.div>
 
                   <motion.div
@@ -377,7 +377,7 @@ export function Scroll3DAssembly({
             >
               <CuquiQuickSearchCard
                 onSelectAction={(id) => {
-                  if (id === 'act3') scrollToPhase(0.76);
+                  if (id === 'act3') scrollToPhase(0.48);
                 }}
               />
             </motion.div>
