@@ -4,24 +4,26 @@ import { ArrowRight, ArrowUpRight, Download } from 'lucide-react';
 import {
   CUQUI_ICON_URL,
   CUQUI_THEMES,
-  RELEASE_INFO,
   getThemeMeta,
   type CuquiThemeId,
 } from './data/cuquiData';
+import { useLatestRelease } from './hooks/useLatestRelease';
+import { HeroCursorShader } from './components/HeroCursorShader';
 import { Scroll3DAssembly } from './components/Scroll3DAssembly';
 import { CuquiBangBreakout, CuquiSettingsAppearance } from './components/RealCuquiParts';
+import { PrivacyLockSection } from './components/PrivacyLockSection';
 import { OdometerCounter } from './components/OdometerCounter';
 import { DownloadSection } from './components/DownloadSection';
 import { BlueprintWordmark } from './components/BlueprintWordmark';
 
 const CAPABILITIES = [
   {
-    title: 'Gecko 162 + Rust Core',
+    title: 'Gecko + Rust Core',
     body: 'Built directly on Firefox’s Gecko engine paired with Cuqui’s native Rust workspace, preserving full compatibility with Firefox extensions and themes on about:addons.',
   },
   {
     title: 'Spaces',
-    body: 'Keep school, studio work, and personal browsing in up to six isolated Spaces—each restoring its active tab, Tab Groups, Split View pairs, and Space-pinned New Tab layout.',
+    body: 'Keep school, studio work, and personal browsing in up to six isolated Spaces. Each Space restores its active tab, Tab Groups, Split View pairs, and pinned New Tab layout.',
   },
   {
     title: '10,731 Helium Bangs',
@@ -29,7 +31,7 @@ const CAPABILITIES = [
   },
   {
     title: 'Free Placement & Grid Widgets',
-    body: 'Place Calendar, Open-Meteo Weather, Analog & Digital clocks, Pomodoro, Habits, Notes, To-do lists, Bookmarks, and Offline Quotes on a 24-column grid or Free Placement canvas.',
+    body: 'Place Calendar, Open-Meteo Weather, Analog and Digital clocks, Pomodoro, Habits, Notes, To-do lists, Bookmarks, and Offline Quotes on a 24-column grid or Free Placement canvas.',
   },
   {
     title: 'Custom Themes & Living Shaders',
@@ -59,22 +61,22 @@ const QUICK_BANG_SAMPLES = [
 ];
 
 export function App() {
-  // Default to Morning Cuqui — matches user's real screenshots & Zen warm paper aesthetic.
-  // Changing themeId transforms the ENTIRE WEBSITE + every Cuqui UI instance simultaneously!
   const [themeId, setThemeId] = useState<CuquiThemeId>('morning-cuqui');
   const [bangPlayground, setBangPlayground] = useState('!pin doggy pics');
+  const release = useLatestRelease();
+
+  const themeMeta = getThemeMeta(themeId);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', themeId);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', getThemeMeta(themeId).swatches[0]);
-  }, [themeId]);
+    if (meta) meta.setAttribute('content', themeMeta.swatches[0]);
+  }, [themeId, themeMeta]);
 
   const headerSwatches = CUQUI_THEMES.slice(0, 6);
 
   return (
     <MotionConfig reducedMotion="user">
-      {/* Clean Minimal Editorial Header (zero fake numbered indices) */}
       <header className="site-header">
         <div className="container site-header-inner">
           <a href="#top" className="brand-mark">
@@ -86,12 +88,11 @@ export function App() {
             <a href="#showcase">Interface</a>
             <a href="#bangs">Bangs</a>
             <a href="#themes">Themes</a>
-            <a href="#features">Features</a>
+            <a href="#privacy">Privacy</a>
             <a href="#download">Download</a>
           </nav>
 
           <div className="header-actions">
-            {/* Live Full-Website Theme Swatch Picker */}
             <div className="header-swatches" role="group" aria-label="Switch website and browser theme">
               {headerSwatches.map((t) => (
                 <button
@@ -110,7 +111,7 @@ export function App() {
             </div>
 
             <a
-              href={RELEASE_INFO.repoUrl}
+              href={release.repoUrl}
               target="_blank"
               rel="noreferrer"
               className="btn btn-secondary btn-sm"
@@ -125,8 +126,9 @@ export function App() {
       </header>
 
       <main id="top">
-        {/* HERO — Clean Zen × OpenCode Typography + Full-Site Live Theme Switcher */}
+        {/* HERO WITH SUBTLE CURSOR-REACTIVE WEBGL SHADER */}
         <section className="hero">
+          <HeroCursorShader colors={themeMeta.meshColors} isDark={themeMeta.mode === 'Dark'} />
           <div className="container">
             <h1 className="hero-title">
               A <em>quieter</em> place
@@ -139,7 +141,7 @@ export function App() {
             </p>
 
             <div className="hero-actions">
-              <a id="hero-download-cta" href={RELEASE_INFO.installerUrl} className="btn btn-primary btn-lg">
+              <a id="hero-download-cta" href={release.installerUrl} className="btn btn-primary btn-lg">
                 <Download size={16} />
                 Download for Windows
               </a>
@@ -150,14 +152,13 @@ export function App() {
             </div>
 
             <div className="hero-meta">
-              <span>{RELEASE_INFO.version}</span>
+              <span>{release.version}</span>
               <span>·</span>
-              <span>Gecko {RELEASE_INFO.geckoVersion}</span>
+              <span>Gecko {release.geckoVersion}</span>
               <span>·</span>
               <span>Firefox extensions compatible</span>
             </div>
 
-            {/* Clicking ANY theme here transforms the ENTIRE website & live browser together */}
             <div className="theme-bar-wrap" role="group" aria-label="Try Cuqui themes across this website">
               {CUQUI_THEMES.slice(0, 8).map((t) => (
                 <button
@@ -183,7 +184,7 @@ export function App() {
         {/* DEAD-CENTER CONTINUOUS 3D SCROLL ASSEMBLY OF THE ACTUAL CUQUI BROWSER */}
         <Scroll3DAssembly themeId={themeId} onSelectTheme={setThemeId} />
 
-        {/* LIVE HELIUM BANGS PLAYGROUND (Using exact Cuqui URL bar breakout from image_5.png) */}
+        {/* LIVE HELIUM BANGS PLAYGROUND */}
         <section id="bangs" className="band" aria-labelledby="bangs-heading">
           <div className="container">
             <div className="band-header">
@@ -192,7 +193,7 @@ export function App() {
               </h2>
               <p>
                 Type any shortcut from Helium’s 10,731 HTTPS bang catalog right in Cuqui’s address bar or start page.
-                Press Tab to complete suggestions—resolved locally with zero proxy latency.
+                Press Tab to complete suggestions, resolved locally with zero proxy latency.
               </p>
             </div>
 
@@ -216,7 +217,7 @@ export function App() {
           </div>
         </section>
 
-        {/* LIVE FULL-SITE THEME STUDIO (Exact Cuqui Settings -> Appearance screen from image_6.png) */}
+        {/* LIVE FULL-SITE THEME STUDIO */}
         <section id="themes" className="band" aria-labelledby="themes-heading">
           <div className="container">
             <div className="band-header">
@@ -238,7 +239,10 @@ export function App() {
           </div>
         </section>
 
-        {/* PROOF METRICS (Real verifiable numbers from Cuqui's repo) */}
+        {/* APPLE-STYLE LOCK SCROLL ANIMATION FOR OPEN SOURCE, PRIVACY & SECURITY */}
+        <PrivacyLockSection release={release} />
+
+        {/* PROOF METRICS */}
         <section className="band" aria-label="Cuqui browser specifications">
           <div className="container">
             <div className="stats-grid">
@@ -274,7 +278,7 @@ export function App() {
           </div>
         </section>
 
-        {/* CAPABILITY MATRIX (OpenCode structural clarity, zero fake numbers) */}
+        {/* CAPABILITY MATRIX */}
         <section id="features" className="band" aria-labelledby="features-heading">
           <div className="container">
             <div className="spec-layout">
@@ -301,10 +305,9 @@ export function App() {
         </section>
 
         {/* DOWNLOAD & BUILD FROM SOURCE */}
-        <DownloadSection />
+        <DownloadSection release={release} />
       </main>
 
-      {/* EDITORIAL FOOTER + INTERACTIVE BLUEPRINT WORDMARK */}
       <footer className="site-footer">
         <div className="container">
           <div className="footer-top">
@@ -316,9 +319,9 @@ export function App() {
               <p className="footer-tagline">
                 A quieter place for your tabs. Open-source desktop browser built on Firefox’s Gecko engine and Rust.
               </p>
-              <a href={RELEASE_INFO.installerUrl} className="btn footer-cta">
+              <a href={release.installerUrl} className="btn footer-cta">
                 <Download size={15} />
-                Download {RELEASE_INFO.version}
+                Download {release.version}
               </a>
             </div>
 
@@ -335,7 +338,7 @@ export function App() {
                   <a href="#themes">Themes &amp; Shaders</a>
                 </li>
                 <li>
-                  <a href="#features">Features</a>
+                  <a href="#privacy">Privacy &amp; Open Source</a>
                 </li>
               </ul>
             </div>
@@ -344,17 +347,17 @@ export function App() {
               <h4>Releases</h4>
               <ul>
                 <li>
-                  <a href={RELEASE_INFO.releasesUrl} target="_blank" rel="noreferrer">
-                    Latest Release ({RELEASE_INFO.version})
+                  <a href={release.releasesUrl} target="_blank" rel="noreferrer">
+                    Latest Release ({release.version})
                   </a>
                 </li>
                 <li>
-                  <a href={RELEASE_INFO.workflowsUrl} target="_blank" rel="noreferrer">
+                  <a href={release.workflowsUrl} target="_blank" rel="noreferrer">
                     Desktop CI Builds
                   </a>
                 </li>
                 <li>
-                  <a href={RELEASE_INFO.sha256Url} target="_blank" rel="noreferrer">
+                  <a href={release.sha256Url} target="_blank" rel="noreferrer">
                     SHA-256 Checksums
                   </a>
                 </li>
@@ -368,12 +371,12 @@ export function App() {
               <h4>Open Source</h4>
               <ul>
                 <li>
-                  <a href={RELEASE_INFO.repoUrl} target="_blank" rel="noreferrer">
+                  <a href={release.repoUrl} target="_blank" rel="noreferrer">
                     GitHub Repository
                   </a>
                 </li>
                 <li>
-                  <a href={RELEASE_INFO.issuesUrl} target="_blank" rel="noreferrer">
+                  <a href={release.issuesUrl} target="_blank" rel="noreferrer">
                     Report a Bug
                   </a>
                 </li>
@@ -394,15 +397,15 @@ export function App() {
           <div className="footer-meta">
             <span>
               Built in the open by{' '}
-              <a href={RELEASE_INFO.repoUrl} target="_blank" rel="noreferrer">
+              <a href={release.repoUrl} target="_blank" rel="noreferrer">
                 TheDerpyMit
               </a>{' '}
-              · Gecko {RELEASE_INFO.geckoVersion} · MPL-2.0
+              · Gecko {release.geckoVersion} · MPL-2.0
             </span>
             <span>Helium bangs MIT (Kagi Search / imput) · New Tab widgets adapted from Torii (MIT)</span>
           </div>
 
-          <BlueprintWordmark />
+          <BlueprintWordmark geckoVersion={release.geckoVersion} />
         </div>
       </footer>
     </MotionConfig>

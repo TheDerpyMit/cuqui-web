@@ -224,7 +224,7 @@ export const SPACE_TABS: SpaceTabSet[] = [
     tabs: [
       { id: 't1', title: 'Start Page', url: 'cuqui://start' },
       { id: 't2', title: 'Late Night Radio', url: 'music.stream', playing: true },
-      { id: 't3', title: 'Wikipedia — Atmospheric Optics', url: 'wikipedia.org', sleeping: true },
+      { id: 't3', title: 'Wikipedia: Atmospheric Optics', url: 'wikipedia.org', sleeping: true },
     ],
   },
   {
@@ -233,7 +233,7 @@ export const SPACE_TABS: SpaceTabSet[] = [
     tabs: [
       { id: 's1', title: 'Cuqui Settings', url: 'cuqui://theme' },
       { id: 's2', title: 'Build Cuqui Browser (Gecko + Rust)', url: 'github.com/TheDerpyMit/cuqui' },
-      { id: 's3', title: 'MDN — CSS backdrop-filter', url: 'developer.mozilla.org' },
+      { id: 's3', title: 'MDN: CSS backdrop-filter', url: 'developer.mozilla.org' },
     ],
   },
   {
@@ -242,7 +242,7 @@ export const SPACE_TABS: SpaceTabSet[] = [
     tabs: [
       { id: 'r1', title: 'Start Page', url: 'cuqui://start' },
       { id: 'r2', title: 'Helium Bang Catalog', url: 'helium.computer/bangs' },
-      { id: 'r3', title: 'arXiv — Perceptual Color Spaces', url: 'arxiv.org', sleeping: true },
+      { id: 'r3', title: 'arXiv: Perceptual Color Spaces', url: 'arxiv.org', sleeping: true },
     ],
   },
 ];

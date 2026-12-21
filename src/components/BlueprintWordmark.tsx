@@ -72,7 +72,7 @@ const LETTERS: LetterSpec[] = [
   },
 ];
 
-export function BlueprintWordmark() {
+export function BlueprintWordmark({ geckoVersion = '162.0' }: { geckoVersion?: string }) {
   const [offsets, setOffsets] = useState<Record<string, { dx: number; dy: number }>>({});
   const [activeId, setActiveId] = useState<string | null>(null);
   const [dragState, setDragState] = useState<{
@@ -109,7 +109,7 @@ export function BlueprintWordmark() {
         viewBox="0 0 1000 198"
         className="blueprint-svg"
         role="img"
-        aria-label="Interactive architectural CUQUI wordmark — drag any letter to shift its coordinates"
+        aria-label="Interactive architectural CUQUI wordmark. Drag any letter to shift its coordinates."
       >
         <defs>
           <pattern id="cuqui-hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
@@ -126,7 +126,6 @@ export function BlueprintWordmark() {
           </pattern>
         </defs>
 
-        {/* Subtle drafting baseline */}
         <line x1="0" y1="20" x2="1000" y2="20" stroke="rgba(246, 243, 236, 0.08)" strokeDasharray="4 6" />
         <line x1="0" y1="170" x2="1000" y2="170" stroke="rgba(246, 243, 236, 0.08)" strokeDasharray="4 6" />
 
@@ -180,7 +179,7 @@ export function BlueprintWordmark() {
             Reset alignment
           </button>
         ) : (
-          <span>GECKO 162.0 · RUST CUQUI-CORE · MPL-2.0</span>
+          <span>GECKO {geckoVersion} · RUST CUQUI-CORE · MPL-2.0</span>
         )}
       </div>
     </div>

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRight, Check, Copy, Download, Terminal } from 'lucide-react';
-import { RELEASE_INFO } from '../data/cuquiData';
+import type { LiveRelease } from '../hooks/useLatestRelease';
 
 const CLI_SNIPPETS = {
   unix: {
@@ -31,7 +31,7 @@ const CLI_SNIPPETS = {
 
 type CliKey = keyof typeof CLI_SNIPPETS;
 
-export function DownloadSection() {
+export function DownloadSection({ release }: { release: LiveRelease }) {
   const [tab, setTab] = useState<CliKey>('unix');
   const [copied, setCopied] = useState(false);
 
@@ -57,8 +57,8 @@ export function DownloadSection() {
               Try <em>Cuqui</em> today.
             </h2>
             <p>
-              Public alpha ({RELEASE_INFO.version}, Gecko {RELEASE_INFO.geckoVersion}). Open-source, local-first, no
-              account or telemetry required.
+              Public alpha ({release.version}, Gecko {release.geckoVersion}). Open-source, local-first, and no account
+              or telemetry required.
             </p>
           </div>
 
@@ -72,12 +72,12 @@ export function DownloadSection() {
                     <code style={{ fontFamily: 'var(--font-mono)', fontSize: 12.5 }}>Cuqui Settings → Updates</code>.
                   </p>
                   <div className="download-meta">
-                    Cuqui-Setup-win64-162.0.1-24.1.exe · 108 MB · {RELEASE_INFO.publishedDate}
+                    {release.installerName} · {release.installerSizeMb} MB · {release.publishedDate}
                   </div>
                 </div>
                 <a
                   id="download-win-installer"
-                  href={RELEASE_INFO.installerUrl}
+                  href={release.installerUrl}
                   className="btn btn-primary"
                   rel="noreferrer"
                 >
@@ -93,7 +93,7 @@ export function DownloadSection() {
                     Extract and launch <code style={{ fontFamily: 'var(--font-mono)', fontSize: 12.5 }}>cuqui.exe</code>{' '}
                     with zero admin privileges. Verify downloads against{' '}
                     <a
-                      href={RELEASE_INFO.sha256Url}
+                      href={release.sha256Url}
                       rel="noreferrer"
                       style={{ color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: 3 }}
                     >
@@ -101,11 +101,13 @@ export function DownloadSection() {
                     </a>
                     .
                   </p>
-                  <div className="download-meta">Cuqui-Browser-win64.zip · 158 MB · x64</div>
+                  <div className="download-meta">
+                    {release.portableName} · {release.portableSizeMb} MB · x64
+                  </div>
                 </div>
                 <a
                   id="download-win-portable"
-                  href={RELEASE_INFO.portableUrl}
+                  href={release.portableUrl}
                   className="btn btn-secondary"
                   rel="noreferrer"
                 >
@@ -119,13 +121,13 @@ export function DownloadSection() {
                   <h3>macOS, Linux &amp; Desktop CI Builds</h3>
                   <p>
                     Automated desktop builds for Windows, macOS, and Linux are published on GitHub Actions, or compile
-                    locally in minutes using Gecko’s artifact build mode.
+                    locally in minutes using Gecko&apos;s artifact build mode.
                   </p>
                   <div className="download-meta">build-gecko.yml · Artifact &amp; Release modes</div>
                 </div>
                 <a
                   id="browse-ci-artifacts"
-                  href={RELEASE_INFO.workflowsUrl}
+                  href={release.workflowsUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="btn btn-secondary"
@@ -186,7 +188,7 @@ export function DownloadSection() {
               <span>
                 Spotted an alpha bug? Share your OS and build version on the{' '}
                 <a
-                  href={RELEASE_INFO.issuesUrl}
+                  href={release.issuesUrl}
                   target="_blank"
                   rel="noreferrer"
                   style={{ color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: 3 }}

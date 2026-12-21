@@ -692,7 +692,7 @@ export function CuquiSettingsAppearance({
           <div>
             <strong style={{ display: 'block', fontSize: 12 }}>Use Cuqui theme throughout</strong>
             <span style={{ fontSize: 10.5, color: 'var(--ink-2)' }}>
-              Apply Cuqui colors across browser controls and internal pages—and right here on this website.
+              Apply Cuqui colors across browser controls, internal pages, and right here on this website.
             </span>
           </div>
           <span className="cq-switch" aria-hidden="true">
