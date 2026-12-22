@@ -3,13 +3,161 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cuqui Browser - A quieter place for your tabs</title>
+    <title>Cuqui Browser - Open-Source Gecko Browser with Spaces, Helium Bangs, Widgets &amp; Themes</title>
     <meta
       name="description"
-      content="Cuqui is an open-source desktop browser built on Firefox's Gecko engine. Separate tabs into Spaces, search with 10,700+ Helium bangs, design custom themes and live shaders, and arrange New Tab widgets your way."
+      content="Cuqui Browser is a free, open-source desktop browser built on Firefox's Gecko engine. Organize tabs into Spaces, search with 10,731 offline Helium bangs, arrange Free Placement New Tab widgets, customize 12 themes and live GLSL shaders, and browse with zero tracking."
+    />
+    <meta
+      name="keywords"
+      content="Cuqui Browser, open source browser, Gecko browser, Firefox fork, privacy browser, browser Spaces, Helium bangs, New Tab widgets, Free Placement widgets, custom browser themes, GLSL browser shaders, Split View browser, Quick Search Ctrl+K, zero telemetry browser, Windows desktop browser"
+    />
+    <meta name="author" content="TheDerpyMit" />
+    <meta name="application-name" content="Cuqui Browser" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
     />
     <meta name="theme-color" content="#faf4ec" />
+
+    <link rel="canonical" href="https://cuqui.itsmit.site/" />
     <link rel="icon" type="image/png" href="/cuqui-icon.png" />
+    <link rel="apple-touch-icon" href="/cuqui-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Open Graph / Social Previews -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cuqui Browser" />
+    <meta property="og:url" content="https://cuqui.itsmit.site/" />
+    <meta
+      property="og:title"
+      content="Cuqui Browser - A quieter place for your tabs"
+    />
+    <meta
+      property="og:description"
+      content="Free, open-source desktop browser built on Firefox's Gecko engine. Features isolated Spaces, 10,731 offline Helium bangs, Free Placement New Tab widgets, 12 curated themes & live shaders, Split View, Ctrl+K Quick Search, and zero tracking."
+    />
+    <meta property="og:image" content="https://cuqui.itsmit.site/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Cuqui Browser - A quieter place for your tabs. Open-source Gecko browser with Spaces, 10,731 Helium Bangs, Free Placement Widgets, Themes & Shaders, and Ctrl+K Search."
+    />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Cuqui Browser - Open-Source Gecko Browser"
+    />
+    <meta
+      name="twitter:description"
+      content="A quieter place for your tabs. Built on Firefox's Gecko engine with Spaces, 10,731 Helium bangs, Free Placement widgets, custom themes & GLSL shaders, Split View, and zero telemetry."
+    />
+    <meta name="twitter:image" content="https://cuqui.itsmit.site/og-image.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Cuqui Browser preview card showing the mascot and core browser features"
+    />
+
+    <!-- Structured Data (WebSite, SoftwareApplication, FAQPage) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://cuqui.itsmit.site/#website",
+            "url": "https://cuqui.itsmit.site/",
+            "name": "Cuqui Browser",
+            "description": "Official website for Cuqui Browser, an open-source Gecko desktop browser with Spaces, 10,731 Helium bangs, Free Placement New Tab widgets, custom themes, and live shaders.",
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://cuqui.itsmit.site/#app",
+            "name": "Cuqui Browser",
+            "alternateName": "Cuqui",
+            "url": "https://cuqui.itsmit.site/",
+            "downloadUrl": "https://github.com/TheDerpyMit/cuqui/releases/latest",
+            "installUrl": "https://github.com/TheDerpyMit/cuqui/releases/latest",
+            "image": "https://cuqui.itsmit.site/og-image.png",
+            "screenshot": "https://cuqui.itsmit.site/og-image.png",
+            "applicationCategory": "BrowserApplication",
+            "applicationSubCategory": "Web Browser",
+            "operatingSystem": "Windows 10, Windows 11, macOS, Linux",
+            "softwareRequirements": "64-bit desktop operating system",
+            "isAccessibleForFree": true,
+            "license": "https://www.mozilla.org/en-US/MPL/2.0/",
+            "codeRepository": "https://github.com/TheDerpyMit/cuqui",
+            "author": {
+              "@type": "Person",
+              "name": "TheDerpyMit",
+              "url": "https://github.com/TheDerpyMit"
+            },
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "description": "Cuqui Browser is a free, open-source desktop web browser built on Firefox's Gecko engine with full Firefox extension support, isolated Spaces, 10,731 offline Helium bangs, Free Placement New Tab widgets, 12 curated themes, custom GLSL shaders, Ctrl+K Quick Search, Split View, Tab Groups, and zero telemetry.",
+            "featureList": [
+              "Built on Firefox's Gecko engine with full Firefox extension and about:addons compatibility",
+              "Up to 6 isolated Spaces preserving active tabs, Tab Groups, Split View pairs, and pinned New Tab layouts",
+              "10,731 offline Helium HTTPS bangs with instant Tab completion in the address bar and Start Page",
+              "Free Placement and 24-column Grid New Tab widgets including Calendar, Open-Meteo Weather, Analog and Digital Clocks, Pomodoro, Habits, Notes, To-do lists, Bookmarks, and Offline Quotes",
+              "12 curated color themes, custom theme editor with live WCAG contrast validation, Windows Live Glass, and custom GLSL fragment shaders",
+              "Quick Search (Ctrl+K or Cmd+Shift+Space) across open tabs, history, Helium bangs, and browser actions",
+              "Side-by-side and stacked Split View plus Tab Groups inside any Space",
+              "Optional mechanical keyboard sound packs (auto-muted in private windows and password fields)",
+              "Media-safe idle tab sleeping and Lightweight Mode for modest hardware",
+              "100% open source under MPL-2.0 with local-first profiles, zero tracking, zero telemetry, and SHA-256 verified updates"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://cuqui.itsmit.site/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What browser engine does Cuqui Browser use?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Cuqui Browser is built directly on Firefox's Gecko engine, preserving full compatibility with Firefox extensions and themes via about:addons."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What features are included in Cuqui Browser?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Cuqui includes up to 6 isolated Spaces, 10,731 offline Helium bangs with Tab completion, Free Placement and 24-column Grid New Tab widgets (Calendar, Weather, Clocks, Pomodoro, Habits, Notes, To-do, Bookmarks, Quotes), 12 curated themes plus custom GLSL shaders and Windows Live Glass, Ctrl+K Quick Search, Split View, Tab Groups, optional mechanical keyboard sounds, media-safe tab sleeping, and Lightweight Mode."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is Cuqui Browser free, private, and open source?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Cuqui Browser is completely free and open source under the MPL-2.0 license on GitHub. It stores profiles locally with zero accounts, zero tracking, zero telemetry, and SHA-256 verified updates."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why does Windows SmartScreen appear when installing Cuqui?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Cuqui is built to be free by a very small group of people and is not code-signed yet because Windows code-signing certificates cost $300+ per year. You can verify every download using the published SHA256SUMS.txt checksums or build Cuqui directly from source, and click More info then Run anyway in Windows SmartScreen."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -70,6 +218,38 @@
       <div class="cuqui-loader-ring"></div>
     </div>
     <div id="root"></div>
+    <noscript>
+      <style>
+        #cuqui-loader {
+          display: none !important;
+        }
+      </style>
+      <main style="max-width: 780px; margin: 48px auto; padding: 0 20px; font-family: system-ui, sans-serif; line-height: 1.6;">
+        <h1>Cuqui Browser - A quieter place for your tabs</h1>
+        <p>
+          Cuqui Browser is a free, open-source desktop browser built on Firefox's Gecko engine. It preserves full
+          compatibility with Firefox extensions and themes on about:addons while adding Spaces, 10,731 offline Helium
+          bangs, Free Placement New Tab widgets, 12 curated themes, live GLSL shaders, Split View, and Ctrl+K Quick
+          Search.
+        </p>
+        <h2>Core Features</h2>
+        <ul>
+          <li><strong>Gecko Engine &amp; Extensions:</strong> Built directly on Firefox's Gecko engine with full extension support.</li>
+          <li><strong>Spaces:</strong> Organize school, work, and personal browsing into up to 6 isolated Spaces, each restoring its active tab, Tab Groups, Split View pairs, and pinned New Tab layout.</li>
+          <li><strong>10,731 Helium Bangs:</strong> Type !pin, !yt, !gh, !w, or any shortcut from Helium's HTTPS bang catalog directly in the address bar or Start Page with local matching and instant Tab completion.</li>
+          <li><strong>Free Placement &amp; Grid Widgets:</strong> Arrange Calendar, Open-Meteo Weather, Analog and Digital Clocks, Pomodoro, Habits, Notes, To-do lists, Bookmarks, and Offline Quotes on a 24-column grid or Free Placement canvas.</li>
+          <li><strong>Custom Themes &amp; Living Shaders:</strong> Choose from 12 curated palettes, build custom themes with live WCAG contrast validation, enable Windows Live Glass, or author custom GLSL fragment shaders.</li>
+          <li><strong>Quick Search (Ctrl+K):</strong> Jump across open tabs, history, Helium bangs, and browser actions from one floating overlay.</li>
+          <li><strong>Split View &amp; Tab Groups:</strong> View two pages side by side or stacked vertically inside any Space.</li>
+          <li><strong>Keyboard Sounds &amp; Lightweight Mode:</strong> Optional mechanical switch sound packs (muted in private windows and password fields), media-safe idle tab sleeping, and Lightweight Mode for modest hardware.</li>
+          <li><strong>Zero Tracking &amp; Open Source:</strong> Licensed under MPL-2.0 with local profiles, zero accounts, zero telemetry, and SHA-256 verified updates.</li>
+        </ul>
+        <p>
+          <a href="https://github.com/TheDerpyMit/cuqui/releases/latest">Download Cuqui Browser for Windows</a> |
+          <a href="https://github.com/TheDerpyMit/cuqui">View Source Code on GitHub</a>
+        </p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

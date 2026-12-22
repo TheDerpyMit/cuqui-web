@@ -1,0 +1,16 @@
+{
+  "name": "Cuqui Browser",
+  "short_name": "Cuqui",
+  "description": "An open-source desktop browser built on Firefox's Gecko engine with Spaces, 10,731 Helium bangs, Free Placement New Tab widgets, custom themes, and live shaders.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf4ec",
+  "theme_color": "#faf4ec",
+  "icons": [
+    {
+      "src": "/cuqui-icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
