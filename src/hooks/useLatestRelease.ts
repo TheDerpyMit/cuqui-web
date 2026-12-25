@@ -18,12 +18,13 @@ export interface LiveRelease {
   issuesUrl: string;
 }
 
-const CACHE_KEY = 'cuqui.liveRelease.v1';
+const CACHE_KEY = 'cuqui.liveRelease.v2';
 const CACHE_TTL_MS = 10 * 60 * 1000;
+const INSTALLER_VERSION_RE = /^Cuqui-Setup-win64-(\d+(?:\.\d+){1,3})-\d+\.\d+\.exe$/i;
 
 const FALLBACK_RELEASE: LiveRelease = {
   ...RELEASE_INFO,
-  installerName: 'Cuqui-Setup-win64-162.0.1-24.1.exe',
+  installerName: 'Cuqui-Setup-win64-162.0.2-38.1.exe',
   installerSizeMb: 108,
   portableName: 'Cuqui-Browser-win64.zip',
   portableSizeMb: 158,
@@ -81,6 +82,7 @@ export function useLatestRelease(): LiveRelease {
 
     async function load() {
       const next: LiveRelease = { ...FALLBACK_RELEASE };
+      let parsedFromAsset = false;
 
       const [relRes, verRes] = await Promise.allSettled([
         fetch('https://api.github.com/repos/TheDerpyMit/cuqui/releases?per_page=1', {
@@ -106,6 +108,11 @@ export function useLatestRelease(): LiveRelease {
             next.installerUrl = exe.browser_download_url;
             next.installerName = exe.name;
             next.installerSizeMb = Math.max(1, Math.round(exe.size / (1024 * 1024)));
+            const assetVer = INSTALLER_VERSION_RE.exec(exe.name)?.[1];
+            if (assetVer) {
+              next.geckoVersion = assetVer;
+              parsedFromAsset = true;
+            }
           }
           if (zip) {
             next.portableUrl = zip.browser_download_url;
@@ -118,7 +125,7 @@ export function useLatestRelease(): LiveRelease {
         }
       }
 
-      if (verRes.status === 'fulfilled' && verRes.value.ok) {
+      if (!parsedFromAsset && verRes.status === 'fulfilled' && verRes.value.ok) {
         const text = await verRes.value.text();
         const match = /^FIREFOX_VERSION\s*=\s*([^\r\n]+)/m.exec(text);
         if (match?.[1]?.trim()) {
