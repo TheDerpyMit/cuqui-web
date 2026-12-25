@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, Check, Download, ExternalLink, X } from 'lucide-react';
+import { Download, ExternalLink, FileCheck2, ShieldCheck, X } from 'lucide-react';
 import type { LiveRelease } from '../hooks/useLatestRelease';
 
 export type DownloadKind = 'installer' | 'portable';
@@ -13,11 +13,8 @@ interface SmartScreenModalProps {
 }
 
 export function SmartScreenModal({ open, kind, release, onClose }: SmartScreenModalProps) {
-  const [step, setStep] = useState<1 | 2>(1);
-
   useEffect(() => {
     if (!open) return;
-    setStep(1);
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
@@ -74,88 +71,39 @@ export function SmartScreenModal({ open, kind, release, onClose }: SmartScreenMo
             </div>
 
             <p className="ss-note">
-              Cuqui is not code-signed yet because it is built to be free by a very small group of people. Windows
-              code-signing certificates cost <strong>$300+ per year</strong>, so we cannot prevent the Windows
-              SmartScreen prompt right now. You can always verify the file with{' '}
-              <a href={release.sha256Url} target="_blank" rel="noreferrer" className="ss-link">
-                SHA-256 checksums
-              </a>{' '}
-              or build Cuqui directly from source.
+              Cuqui is an independent, open-source public alpha built to stay free by a very small group of people.
+              Because Windows code-signing certificates cost <strong>$300+ per year</strong>, releases are currently
+              unsigned, so Windows may display an unknown publisher notice on first launch.
             </p>
 
-            {/* Step switcher */}
-            <div className="ss-steps" role="tablist" aria-label="Windows SmartScreen guide steps">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={step === 1}
-                data-active={step === 1}
-                className="ss-step-btn"
-                onClick={() => setStep(1)}
-              >
-                <span className="ss-step-num">{step > 1 ? <Check size={12} /> : '1'}</span>
-                Click &ldquo;More info&rdquo;
-              </button>
-              <ArrowRight size={13} className="ss-step-arrow" aria-hidden="true" />
-              <button
-                type="button"
-                role="tab"
-                aria-selected={step === 2}
-                data-active={step === 2}
-                className="ss-step-btn"
-                onClick={() => setStep(2)}
-              >
-                <span className="ss-step-num">2</span>
-                Click &ldquo;Run anyway&rdquo;
-              </button>
-            </div>
-
-            {/* Authentic Windows Defender SmartScreen Dialog Replica */}
-            <div className="ws-window" aria-label="Example Windows Defender SmartScreen popup">
-              <div className="ws-body">
-                <h3 className="ws-heading">Windows protected your PC</h3>
-                <p className="ws-text">
-                  Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might
-                  put your PC at risk.
-                </p>
-
-                {step === 1 ? (
-                  <button
-                    type="button"
-                    className="ws-more-info ws-highlight"
-                    onClick={() => setStep(2)}
-                  >
-                    More info
-                    <span className="ws-callout-tag">Click here</span>
-                  </button>
-                ) : (
-                  <div className="ws-details">
-                    <div>
-                      <span>App:</span> <strong>{fileName}</strong>
-                    </div>
-                    <div>
-                      <span>Publisher:</span> <strong>Unknown publisher</strong>
-                    </div>
-                  </div>
-                )}
+            <div className="ss-verify-card">
+              <div className="ss-verify-row">
+                <span className="ss-verify-label">File</span>
+                <code className="ss-verify-value">{fileName}</code>
               </div>
-
-              <div className="ws-footer">
-                {step === 2 && (
-                  <button
-                    type="button"
-                    className="ws-btn ws-highlight-btn"
-                    onClick={() => setStep(1)}
-                  >
-                    Run anyway
-                    <span className="ws-callout-tag ws-callout-top">Then click here</span>
-                  </button>
-                )}
-                <button type="button" className="ws-btn" onClick={() => setStep(step === 1 ? 2 : 1)}>
-                  Don&apos;t run
-                </button>
+              <div className="ss-verify-row">
+                <span className="ss-verify-label">Release</span>
+                <span className="ss-verify-value">{release.version} · Gecko {release.geckoVersion} · MPL-2.0</span>
+              </div>
+              <div className="ss-verify-row">
+                <span className="ss-verify-label">Integrity</span>
+                <a href={release.sha256Url} target="_blank" rel="noopener noreferrer" className="ss-link">
+                  <FileCheck2 size={13} style={{ display: 'inline', verticalAlign: '-2px', marginRight: 5 }} />
+                  Verify SHA256SUMS.txt
+                </a>
               </div>
             </div>
+
+            <ul className="ss-verify-list">
+              <li>
+                <ShieldCheck size={15} className="ss-verify-icon" aria-hidden="true" />
+                <span>Compare your download against the published SHA-256 checksum before running it.</span>
+              </li>
+              <li>
+                <ExternalLink size={14} className="ss-verify-icon" aria-hidden="true" />
+                <span>Prefer not to run prebuilt binaries? Every commit and build script is public on GitHub.</span>
+              </li>
+            </ul>
 
             <div className="ss-actions">
               <a
@@ -170,7 +118,7 @@ export function SmartScreenModal({ open, kind, release, onClose }: SmartScreenMo
               <a
                 href={release.repoUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="btn btn-secondary btn-sm"
               >
                 View source code
