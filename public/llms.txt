@@ -1,0 +1,39 @@
+# Cuqui Browser
+
+> Cuqui Browser is a free, open-source desktop web browser built on Firefox's Gecko engine. It supports Firefox extensions and organizes browsing with isolated Spaces, customizable New Tab widgets, custom themes, live shaders, Split View, and zero-tracking local profiles.
+
+## Key Facts
+
+- **Website:** https://cuqui.itsmit.site/
+- **Source Code:** https://github.com/TheDerpyMit/cuqui
+- **Website Repo:** https://github.com/TheDerpyMit/cuqui-web
+- **Releases:** https://github.com/TheDerpyMit/cuqui/releases/latest
+- **Author:** TheDerpyMit (https://github.com/TheDerpyMit)
+- **License:** MPL-2.0
+- **Price:** Free ($0)
+- **Engine:** Firefox Gecko (compatible with Firefox extensions and themes via `about:addons`)
+- **Platforms:** Windows 10/11 (installer and portable archive), macOS, and Linux (desktop CI builds and source builds)
+- **Privacy:** Local-first profiles, no accounts, no tracking, no telemetry, SHA-256 verified updates
+
+## Core Features
+
+- **Gecko Engine & Extensions:** Built directly on Firefox's Gecko engine, preserving full compatibility with Firefox extensions and themes on `about:addons`.
+- **Spaces:** Keep school, work, and personal browsing in up to 6 isolated Spaces. Each Space restores its active tab, Tab Groups, Split View pairs, and pinned New Tab layout.
+- **Free Placement & Grid New Tab Widgets:** Place Calendar, Open-Meteo Weather, Analog and Digital clocks, Pomodoro, Habits, Notes, To-do lists, Bookmarks, and Offline Quotes on a 24-column grid or Free Placement canvas.
+- **Custom Themes & Living Shaders:** Switch between 12 curated color palettes, create custom themes with live WCAG contrast validation, enable Windows Live Glass, or author custom GLSL fragment shaders.
+- **Quick Search (Ctrl+K):** Press `Ctrl+K` or `Cmd+Shift+Space` to search open tabs across windows, history, bang shortcuts, and browser actions in one overlay.
+- **Bang Shortcuts:** Includes local matching for 10,731 HTTPS bang shortcuts from Helium's catalog with instant Tab completion in the address bar and Start Page.
+- **Split View & Tab Groups:** View two pages side by side or stacked vertically inside any Space.
+- **Keyboard Sounds & Lightweight Mode:** Optional mechanical switch sound packs (automatically muted in private windows and password fields), media-safe idle tab sleeping, and Lightweight Mode for modest hardware.
+
+## Release Verification
+
+Cuqui Browser is built by a very small group of contributors to stay free and open source. Windows releases are currently unsigned because code-signing certificates cost $300+ per year. Every release includes `SHA256SUMS.txt` checksums on GitHub, and users can inspect all code and build Cuqui directly from source.
+
+## Links
+
+- [Official Website](https://cuqui.itsmit.site/)
+- [Latest Release](https://github.com/TheDerpyMit/cuqui/releases/latest)
+- [GitHub Repository](https://github.com/TheDerpyMit/cuqui)
+- [Report an Issue](https://github.com/TheDerpyMit/cuqui/issues)
+- [Desktop CI Builds](https://github.com/TheDerpyMit/cuqui/actions/workflows/build-gecko.yml)
